@@ -1,12 +1,12 @@
 TGSSIGNED 1
-db08bab8beed3484466622d5d1a4a24540a6d81328dc61c0943e47a81616da27bda4343786904a30f49be404dcf004fa6f9da233e3ac39d7fc239936d68112d3
+5cd0e0b3e835215db46c950fceacd7e1e518cd83f35f75f06227d7ed1249c88fd284dec6804f91cc5365964cba82f8c0531430c3259a37bc3c9409b094830575
 TGSPATCH 1
 version 1.0
 base 1.0
 asset_url https://github.com/mmmulim/mmmpat/releases/download/patch/
 notice [공지] 무림 1.0 정식 접속기 안내|11.17
 notice [점검] 매주 목요일 오전 6시 정기점검|11.14
-server 무림서버,211.53.196.156,5206,무림,무림
+server 무림서버,211.53.196.156,6206,무림,무림
 server 테스트서버,211.53.196.156,6306,무림2,무림2
 delete patch_manifest.json
 file 8559357ac25db02f6763addd7772aeda831742260c3db8359a219967ff566eb8 1332224 천년무림.exe
