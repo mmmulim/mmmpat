@@ -1,3 +1,4 @@
 # 접속기 공지 목록 (공지만들기.py 가 만듦). 형식: [태그] 제목|날짜|주소
+[이벤트] 주말 무림 플레이 영상 제보 및 홍보|12.11|https://mmmulim.github.io/mmmpat/notice/20261211-weekend-event/
 [이벤트] 연말 빙고 이벤트 안내|12.03|https://mmmulim.github.io/mmmpat/notice/20261203-winterbingo/
 [공지] 무림 1.0 정식 접속기 안내|11.17|https://mmmulim.github.io/mmmpat/notice/20261117-launcher10/
