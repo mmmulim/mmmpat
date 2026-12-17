@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 가이드</title>
+<style>
+:root{color-scheme:dark;--bg:#161512;--panel:#1c1a16;--line:#3b3428;--label:#b7aa90;--text:#eee5d4;--gold:#e5bf6c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Malgun Gothic","맑은 고딕",sans-serif;word-break:keep-all}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:var(--gold)}
+[hidden]{display:none!important}
+.shell{max-width:1240px;margin:auto;padding:0 34px}
+.banner{border-bottom:1px solid var(--line);background:#1b1915}
+.banner .shell{display:flex;align-items:center;min-height:72px}
+.banner h1{color:var(--gold);font-size:23px;margin:0;letter-spacing:-.035em}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);column-gap:48px}
+.sidebar{position:sticky;top:0;align-self:start;padding:30px 16px 36px 0;min-height:calc(100vh - 72px);border-right:1px solid var(--line)}
+.filter{display:block;width:100%;color:var(--text);background:#201d17;border:1px solid #514530;border-radius:5px;padding:9px 11px;margin-bottom:22px}
+.filter::placeholder{color:var(--label);opacity:1}
+.nav-group + .nav-group{margin-top:15px}
+.group{margin:0 0 8px;padding-left:11px;color:var(--label);font-weight:bold;font-size:13px}
+.page{width:100%;display:flex;align-items:center;justify-content:space-between;background:transparent;color:#d5c8ad;border:1px solid transparent;border-radius:5px;padding:9px 10px;text-align:left;margin:1px 0}
+.page span{color:#968357}
+.page[aria-current="page"]{color:#f8df9f;background:#46371d;border-color:#785e2d;font-weight:bold}
+button:hover{filter:brightness(1.12)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.empty{color:var(--label);padding-left:11px}
+.content{min-width:0;padding:29px 0 54px}
+.heading{margin:0 0 13px;font-size:31px;letter-spacing:-.04em;line-height:1.3;color:#f5e3b5}
+.test{font-size:13px;color:var(--label);margin:12px 0 22px}
+.subnav{display:flex;gap:7px;margin-bottom:19px}
+.subnav button{color:var(--text);background:#222019;border:1px solid #55482e;border-radius:4px;padding:6px 15px}
+.subnav button[aria-pressed="true"]{color:#ffe3a2;background:#45351a;border-color:#946f32}
+p,ol,ul{margin:0 0 14px}
+ol,ul{padding-left:22px}
+li + li{margin-top:3px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:19px 0 23px}
+figure{margin:0;background:#211d16;border:1px solid #51442d;border-radius:5px;overflow:hidden}
+figure a{display:block;background:#11100e}
+figure img{display:block;width:100%;height:155px;object-fit:contain}
+figcaption{padding:8px 9px;font-size:13px;color:#cbbfa7}
+.tw{overflow-x:auto;margin:16px 0 19px}
+table{width:100%;border-collapse:collapse;background:#1d1a15}
+th,td{padding:8px 10px;border:1px solid #483c27;vertical-align:top;text-align:left}
+th{background:#2a2418;color:#f2d28a}
+.note{border-left:2px solid #927340;padding:6px 12px;background:#201b12}
+@media(max-width:760px){.shell{padding:0 18px}.banner .shell{min-height:54px}.layout{display:block}.sidebar{position:static;border-right:0;min-height:0;padding:16px 0 11px;border-bottom:1px solid var(--line)}.filter{margin-bottom:10px}.nav-pages{display:flex;flex-wrap:wrap;gap:3px}.page{width:auto;padding:6px 9px}.page span{display:none}.content{padding-top:23px}.heading{font-size:27px}}
+</style>
+</head>
+<body>
+<header class="banner"><div class="shell"><h1>게임 가이드</h1></div></header>
+<div class="shell layout">
+  <aside class="sidebar">
+    <input class="filter" type="search" placeholder="가이드 검색" aria-label="가이드 검색" autocomplete="off">
+    <nav aria-label="가이드 목차">
+      <section class="nav-group"><p class="group">공방</p><div class="nav-pages"><button class="page" data-page="enhancement" data-keywords="단수강화 보조 아이템 초재부" data-legacy="0">강화<span aria-hidden="true">›</span></button><button class="page" data-page="sockets" data-keywords="개방 장착 초기화 복구" data-legacy="1">소켓<span aria-hidden="true">›</span></button><button class="page" data-page="grant" data-keywords="일반 확정 첫 옵션" data-legacy="2">옵션부여<span aria-hidden="true">›</span></button><button class="page" data-page="armor" data-keywords="갑박 투구 신발 옵션표 방어구 방어력 확률 정확도 회피 흡혈 치명타">갑박·투구·신발 옵션<span aria-hidden="true">›</span></button><button class="page" data-page="reroll" data-keywords="설린내의 일반 장비 재부여권 기존 유지" data-legacy="3">옵션재부여<span aria-hidden="true">›</span></button><button class="page" data-page="sullin" data-keywords="설린강화사 강화권 제작 장성이남" data-legacy="4">설린내의 업그레이드<span aria-hidden="true">›</span></button></div></section>
+      <section class="nav-group"><p class="group">아이템</p><div class="nav-pages"><button class="page" data-page="encyclopedia" data-keywords="아이템 도감 장비 드랍 세트 眞 승급 강화">장비 도감<span aria-hidden="true">›</span></button></div></section><p class="empty" hidden>검색 결과가 없습니다.</p>
+    </nav>
+  </aside>
+  <main class="content">
+    <h2 id="heading" class="heading"></h2>
+    <div class="subnav" aria-label="재부여 종류" hidden>
+      <button data-sub="gear">일반 장비</button>
+      <button data-sub="sullin">설린내의</button>
+    </div>
+    <p class="test">사진은 시험 서버 화면입니다. 비용은 게임 화면에서 확인할 수 있습니다.</p>
+    <article id="topic-enhancement" hidden><p>장비의 단수를 0단부터 4단까지 한 단씩 올립니다. 성공해도 기존 옵션과 소켓은 그대로 남습니다.</p><p><b>대상</b> 3품~7품 장비 중 4단 미만인 것. 잠근 장비는 목록에 나오지 않습니다.</p><ol><li>공방의 <b>단수강화</b> 탭에서 장비를 고릅니다. 착용 중인 장비가 위에 나옵니다.</li><li>초재부 같은 보조 아이템이 있으면 아이콘을 눌러 고릅니다. 쓰지 않으려면 <b>사용 안 함</b>을 누릅니다.</li><li>성공률과 필요한 재료를 보고 <b>재료 / 확률 확인</b>을 누릅니다.</li><li>확인창에서 단수, 성공률, 재료를 다시 보고 <b>확인</b>을 누릅니다.</li></ol><div class=shots><figure><a href="사진/강화_1_보조아이템.png"><img src="사진/강화_1_보조아이템.png" alt="보조 아이템을 고르면 성공률이 바로 바뀝니다."></a><figcaption>보조 아이템을 고르면 성공률이 바로 바뀝니다.</figcaption></figure><figure><a href="사진/강화_2_확인.png"><img src="사진/강화_2_확인.png" alt="마지막 확인창입니다. 취소하면 재료를 쓰지 않습니다."></a><figcaption>마지막 확인창입니다. 취소하면 재료를 쓰지 않습니다.</figcaption></figure><figure><a href="사진/강화_3_결과.png"><img src="사진/강화_3_결과.png" alt="결과창에서 소모한 재료를 볼 수 있습니다."></a><figcaption>결과창에서 소모한 재료를 볼 수 있습니다.</figcaption></figure></div><div class=tw><table><tr><th>결과</th><th>장비</th><th>재료</th></tr><tr><td>성공</td><td>1단 올라가고 옵션&#183;소켓 유지</td><td>확인창의 강화 재료와 선택한 보조 아이템 소모</td></tr><tr><td>실패</td><td><b>장비가 파괴됩니다</b></td><td>확인창의 강화 재료와 선택한 보조 아이템 소모</td></tr></table></div><p class=note>보조 아이템은 성공률을 바꿉니다. 실패했을 때의 파괴는 막지 못합니다.</p><!-- display-rates-0 --><h3>확률</h3><p><b>3품 장비</b></p><div class='tw'><table><thead><tr><th scope='col'>보조 아이템</th><th scope='col'>0→1단</th><th scope='col'>1→2단</th><th scope='col'>2→3단</th><th scope='col'>3→4단</th></tr></thead><tbody><tr><td>사용 안 함</td><td>50%</td><td>30%</td><td>5%</td><td>1%</td></tr><tr><td>정화수</td><td>60%</td><td>40%</td><td>10%</td><td>2%</td></tr><tr><td>초재부</td><td>80%</td><td>50%</td><td>20%</td><td>5%</td></tr><tr><td>생사몽환단</td><td>95%</td><td>70%</td><td>30%</td><td>10%</td></tr><tr><td>융화수고급</td><td>95%</td><td>-</td><td>-</td><td>-</td></tr><tr><td>축용단고급</td><td>-</td><td>95%</td><td>-</td><td>-</td></tr><tr><td>태극액고급</td><td>-</td><td>-</td><td>45%</td><td>-</td></tr><tr><td>귀원단</td><td>-</td><td>-</td><td>-</td><td>25%</td></tr></tbody></table></div><p><b>4~7품 장비</b></p><div class='tw'><table><thead><tr><th scope='col'>보조 아이템</th><th scope='col'>0→1단</th><th scope='col'>1→2단</th><th scope='col'>2→3단</th><th scope='col'>3→4단</th></tr></thead><tbody><tr><td>사용 안 함</td><td>55%</td><td>35%</td><td>10%</td><td>3%</td></tr><tr><td>정화수</td><td>65%</td><td>45%</td><td>15%</td><td>5%</td></tr><tr><td>초재부 (4품)</td><td>85%</td><td>55%</td><td>25%</td><td>10%</td></tr><tr><td>초재부 (5~7품)</td><td>85%</td><td>55%</td><td>25%</td><td>7%</td></tr><tr><td>생사몽환단</td><td>100%</td><td>75%</td><td>35%</td><td>15%</td></tr><tr><td>융화수</td><td>100%</td><td>-</td><td>-</td><td>-</td></tr><tr><td>축용단</td><td>-</td><td>100%</td><td>-</td><td>-</td></tr><tr><td>태극액</td><td>-</td><td>-</td><td>50%</td><td>-</td></tr><tr><td>귀원단</td><td>-</td><td>-</td><td>-</td><td>30%</td></tr></tbody></table></div><p>4품은 융화수·축용단·태극액 대신 융화수고급·축용단고급·태극액고급을 씁니다. 장신구는 전용 보조 아이템을 쓰며 성공률은 확인창에서 봅니다.</p><!-- /display-rates-0 --></article>
+<article id="topic-sockets" hidden><p>장비의 소켓을 열고 재료를 넣어 능력치를 더합니다.</p><p><b>대상</b> 4품~7품 장비. 1단이면 1번 칸, 4단이면 4번 칸까지 열 수 있습니다.</p><ol><li>아이템 정보창의 <b>소켓 관리</b> 탭을 엽니다.</li><li>작업할 칸을 <b>더블클릭</b>합니다. 칸 상태에 맞는 창이 열립니다.</li><li>확률과 필요한 재료, 보유 수량을 보고 <b>확인</b>을 누릅니다.</li></ol><div class=shots><figure><a href="사진/소켓_1_개방.png"><img src="사진/소켓_1_개방.png" alt="닫힌 칸을 더블클릭하면 개방 확률과 재료가 나옵니다."></a><figcaption>닫힌 칸을 더블클릭하면 개방 확률과 재료가 나옵니다.</figcaption></figure><figure><a href="사진/소켓_2_재료선택.png"><img src="사진/소켓_2_재료선택.png" alt="열린 칸에서는 넣을 재료를 고릅니다. 붙는 옵션 범위가 함께 나옵니다."></a><figcaption>열린 칸에서는 넣을 재료를 고릅니다. 붙는 옵션 범위가 함께 나옵니다.</figcaption></figure><figure><a href="사진/소켓_3_장착후.png"><img src="사진/소켓_3_장착후.png" alt="재료를 넣은 칸입니다. 칸을 누르면 적용된 능력치가 보입니다."></a><figcaption>재료를 넣은 칸입니다. 칸을 누르면 적용된 능력치가 보입니다.</figcaption></figure></div><div class=tw><table><tr><th>칸 상태</th><th>더블클릭하면</th><th>알아둘 점</th></tr><tr><td>사용 불가</td><td>소켓 개방</td><td>실패해도 재료는 소모됩니다. 낮은 확률로 그 칸이 파괴됩니다.</td></tr><tr><td>사용 가능</td><td>재료 선택과 장착</td><td>능력치는 표시된 범위에서 정해지며 음수가 나올 수도 있습니다. 파괴 확률이 적힌 재료는 그 칸이 파괴될 수 있습니다.</td></tr><tr><td>재료 장착됨</td><td>소켓 초기화</td><td>성공하면 넣은 재료와 그 능력치가 사라져 빈 칸이 됩니다. 실패하면 초기화 재료만 소모되고 소켓과 옵션은 그대로입니다.</td></tr><tr><td>파괴</td><td>소켓 복구</td><td>하루 한 번은 일일복구가 자동으로 선택되고 100% 복구됩니다. 그 뒤의 금화복구는 실패할 수 있고 금화는 소모됩니다. 복구된 칸은 다시 개방해야 합니다.</td></tr></table></div><p class=note>소켓 작업에 실패해도 <b>장비는 파괴되지 않습니다</b>. 파괴되는 것은 작업한 칸입니다.</p><!-- display-rates-1 --><h3>확률</h3><p>개방 성공률입니다. 개방할 때마다 5% 확률로 그 칸이 파괴됩니다.</p><div class='tw'><table><thead><tr><th scope='col'>품수</th><th scope='col'>1번 칸</th><th scope='col'>2번 칸</th><th scope='col'>3번 칸</th><th scope='col'>4번 칸</th></tr></thead><tbody><tr><td>7품</td><td>50%</td><td>40%</td><td>20%</td><td>15%</td></tr><tr><td>4~6품</td><td>40%</td><td>30%</td><td>20%</td><td>15%</td></tr></tbody></table></div><p>초기화 성공률입니다.</p><div class='tw'><table><thead><tr><th scope='col'>품수</th><th scope='col'>1번 칸</th><th scope='col'>2번 칸</th><th scope='col'>3번 칸</th><th scope='col'>4번 칸</th></tr></thead><tbody><tr><td>7품</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td>4~6품</td><td>100%</td><td>80%</td><td>60%</td><td>40%</td></tr></tbody></table></div><p>복구 성공률은 일일복구 100%, 금화복구 25%입니다.</p><!-- /display-rates-1 --></article>
+<article id="topic-grant" hidden><p>아직 옵션이 없는 장비에 첫 옵션을 붙입니다. 품수와 부위에 맞는 옵션 가운데 무작위로 정해집니다.</p><p><b>대상</b> 옵션이 없는 3품~7품 장비. 이미 옵션이 있으면 옵션 재부여를 이용합니다.</p><ol><li>공방의 <b>옵션부여</b> 탭에서 장비를 고릅니다.</li><li><b>일반 옵션부여</b> 또는 <b>확정 옵션부여</b>를 누릅니다.</li><li>확인창에서 성공률과 비용을 보고 <b>확인</b>을 누릅니다.</li></ol><div class=shots><figure><a href="사진/옵션부여_1_선택.png"><img src="사진/옵션부여_1_선택.png" alt="일반과 확정 중에서 고릅니다."></a><figcaption>일반과 확정 중에서 고릅니다.</figcaption></figure><figure><a href="사진/옵션부여_2_확정확인.png"><img src="사진/옵션부여_2_확정확인.png" alt="확정 확인창입니다. 초록 글씨로 파괴되지 않는다고 나옵니다."></a><figcaption>확정 확인창입니다. 초록 글씨로 파괴되지 않는다고 나옵니다.</figcaption></figure><figure><a href="사진/옵션부여_3_결과.png"><img src="사진/옵션부여_3_결과.png" alt="결과창에 붙은 옵션과 소모한 재료가 나옵니다."></a><figcaption>결과창에 붙은 옵션과 소모한 재료가 나옵니다.</figcaption></figure></div><div class=tw><table><tr><th>방법</th><th>성공률</th><th>비용</th><th>실패하면</th></tr><tr><td>일반</td><td>75~80%</td><td>기본 비용</td><td><b>장비가 파괴됩니다</b></td></tr><tr><td>확정</td><td>100%</td><td>확정 옵션부여 확인창에 표시된 총액</td><td>실패하지 않으며 파괴도 없음</td></tr></table></div><p class=note>확정은 옵션이 붙는 것을 보장합니다. 어떤 옵션이 나올지는 일반과 같이 무작위입니다.</p><!-- display-rates-2 --><h3>확률</h3><div class='tw'><table><thead><tr><th scope='col'>품수</th><th scope='col'>일반</th><th scope='col'>확정</th></tr></thead><tbody><tr><td>3·4품</td><td>75%</td><td>100%</td></tr><tr><td>5~7품</td><td>80%</td><td>100%</td></tr></tbody></table></div><!-- /display-rates-2 --></article>
+<article id="topic-armor" hidden><p>갑박·투구·신발에 옵션을 부여하거나 재부여할 때 나오는 옵션과 확률입니다. 일반 부여와 확정 부여, 재부여 모두 같은 표를 씁니다.</p><ol><li><b>방어력</b>은 반드시 붙습니다.</li><li><b>기본 옵션</b>이 하나 붙습니다.</li><li>10% 확률로 <b>추가 옵션</b>이 더 붙습니다.</li></ol><p class=note>자세보정·자세유지·공격속도는 마이너스로 붙습니다.</p><h3>1. 방어력</h3><p>갑박은 팔방어력, 투구는 머리방어력, 신발은 다리방어력이 붙습니다.</p><div class='tw'><table><thead><tr><th scope='col'>구간</th><th scope='col'>3품</th><th scope='col'>4품</th><th scope='col'>5품</th><th scope='col'>6품</th><th scope='col'>7품</th></tr></thead><tbody><tr><td>일반</td><td>110~199<br>93.7%</td><td>90~199<br>98.6%</td><td>80~199<br>99.3%</td><td>70~199<br>99.8%</td><td>50~150<br>100%</td></tr><tr><td>높음</td><td>200~399<br>6.2%</td><td>200~330<br>1.4%</td><td>200~270<br>0.7%</td><td>200~210<br>0.2%</td><td>-</td></tr><tr><td>최고</td><td>400~450<br>0.1%</td><td>-</td><td>-</td><td>-</td><td>-</td></tr></tbody></table></div><p>신발은 최대 방어력이 더 높습니다. 4품 370, 5품 310, 6품 220, 7품 160까지 나옵니다. 3품은 같습니다.</p><h3>2. 기본 옵션</h3><p>아래 열 가지 중 하나가 붙습니다.</p><div class='tw'><table><thead><tr><th scope='col'>옵션</th><th scope='col'>나올 확률</th><th scope='col'>3품</th><th scope='col'>4품</th><th scope='col'>5품</th><th scope='col'>6품</th><th scope='col'>7품</th></tr></thead><tbody><tr><td>정확도</td><td>28.41%</td><td>1~40</td><td>1~35</td><td>1~30</td><td>1~20</td><td>1~13</td></tr><tr><td>회피</td><td>28.41%</td><td>1~40</td><td>1~35</td><td>1~30</td><td>1~20</td><td>1~13</td></tr><tr><td>자세보정</td><td>13.51%</td><td>-1~-3</td><td>-1~-3</td><td>-1~-2</td><td>-1~-2</td><td>-1</td></tr><tr><td>자세유지</td><td>9.26%</td><td>-1~-2</td><td>-1~-2</td><td>-1~-2</td><td>-1~-2</td><td>-1</td></tr><tr><td>치명타율</td><td>8.55%</td><td>1~3%</td><td>1~2%</td><td>1~2%</td><td>1%</td><td>1%</td></tr><tr><td>감소발동</td><td>8.55%</td><td>1~3%</td><td>1~2%</td><td>1~2%</td><td>1%</td><td>1%</td></tr><tr><td>치명타대미지</td><td>1.04%</td><td>1~10%</td><td>1~8%</td><td>1~6%</td><td>1~4%</td><td>1~4%</td></tr><tr><td>감소대미지</td><td>1.04%</td><td>1~10%</td><td>1~8%</td><td>1~6%</td><td>1~4%</td><td>1~4%</td></tr><tr><td>흡혈</td><td>1.04%</td><td>1~10%</td><td>1~8%</td><td>1~6%</td><td>1~4%</td><td>1~4%</td></tr><tr><td>공격속도</td><td>0.20%</td><td>-1</td><td>-1</td><td>-1</td><td>-1</td><td>-1</td></tr></tbody></table></div><h3>기본 옵션 등급</h3><p>높은 값은 중간이나 희귀 등급에서 나옵니다.</p><div class='tw'><table><thead><tr><th scope='col'>등급</th><th scope='col'>나올 확률</th><th scope='col'>정확도·회피</th><th scope='col'>자세보정</th><th scope='col'>자세유지</th><th scope='col'>치명타율·감소발동</th><th scope='col'>치명타대미지·감소대미지·흡혈</th><th scope='col'>공격속도</th></tr></thead><tbody><tr><td>일반</td><td>88.5%</td><td>최대치의 35%까지</td><td>-1</td><td>-1</td><td>1%</td><td>나오지 않음</td><td>나오지 않음</td></tr><tr><td>중간</td><td>10%</td><td>최대치의 65%까지</td><td>나오지 않음</td><td>-2 (7품 -1)</td><td>나오지 않음</td><td>1~4%</td><td>나오지 않음</td></tr><tr><td>희귀</td><td>1.5%</td><td>최대치까지</td><td>3·4품 -2~-3, 5·6품 -2, 7품 -1</td><td>나오지 않음</td><td>3품 2~3%, 4·5품 2%, 6·7품 1%</td><td>품수별 최대치까지</td><td>-1</td></tr></tbody></table></div><h3>3. 추가 옵션</h3><p>전체 확률은 옵션을 한 번 부여할 때 나올 확률입니다. 세 가지를 합하면 10%입니다.</p><div class='tw'><table><thead><tr><th scope='col'>추가 옵션</th><th scope='col'>전체 확률</th><th scope='col'>3품</th><th scope='col'>4품</th><th scope='col'>5품</th><th scope='col'>6품</th><th scope='col'>7품</th></tr></thead><tbody><tr><td>정확도 + 회피 (합계)</td><td>8.6%</td><td>1~40</td><td>1~35</td><td>1~30</td><td>1~20</td><td>1~13</td></tr><tr><td>몸통공격력</td><td>0.7%</td><td>1~100</td><td>1~80</td><td>1~60</td><td>1~40</td><td>1~20</td></tr><tr><td>몸통방어력</td><td>0.7%</td><td>1~100</td><td>1~80</td><td>1~60</td><td>1~40</td><td>1~20</td></tr></tbody></table></div><p>정확도와 회피는 합계를 반씩 나눠 붙습니다. 기본 옵션이 같은 종류면 서로 더해집니다. 몸통공격력과 몸통방어력의 절반을 넘는 값은 추가 옵션 중에서도 희귀 등급에서만 나옵니다.</p></article>
+<article id="topic-reroll" hidden><p>이미 붙은 옵션을 새 옵션으로 다시 뽑습니다.</p><section class=sub data-n="일반 장비"><p><b>대상</b> 옵션부여를 마친 3품~7품 장비.</p><p>일반 장비 옵션재부여는 운영 설정에 따라 사용 가능 여부가 달라집니다.</p><ol><li>공방의 <b>옵션 재부여</b> 탭에서 장비를 고릅니다.</li><li><b>일반 재부여</b> 또는 <b>고급 재부여</b>를 누릅니다.</li><li>확인창에서 현재 옵션과 재료를 보고 <b>확인</b>을 누릅니다.</li><li>고급이면 이어서 열리는 창에서 <b>기존 옵션 유지</b>와 <b>새 옵션 적용</b> 중 하나를 고릅니다.</li></ol><div class=shots><figure><a href="사진/재부여_1_선택.png"><img src="사진/재부여_1_선택.png" alt="일반과 고급의 차이가 버튼 위에 나옵니다."></a><figcaption>일반과 고급의 차이가 버튼 위에 나옵니다.</figcaption></figure><figure><a href="사진/재부여_2_확인.png"><img src="사진/재부여_2_확인.png" alt="현재 옵션과 필요한 재료를 확인합니다."></a><figcaption>현재 옵션과 필요한 재료를 확인합니다.</figcaption></figure><figure><a href="사진/재부여_3_기존새옵션.png"><img src="사진/재부여_3_기존새옵션.png" alt="고급은 두 옵션을 비교한 뒤 고릅니다."></a><figcaption>고급은 두 옵션을 비교한 뒤 고릅니다.</figcaption></figure></div><div class=tw><table><tr><th>방법</th><th>재료</th><th>적용</th></tr><tr><td>일반</td><td>품수별 전용권 1장 또는 품수&#183;부위별 재부여권과 표시된 화폐</td><td>새 옵션으로 바로 바뀝니다. 이전 옵션으로 되돌릴 수 없습니다.</td></tr><tr><td>고급</td><td>품수별 고급 전용권 1장 또는 품수&#183;부위별 고급 재부여권과 표시된 화폐</td><td>기존 옵션과 새 옵션 중에서 고릅니다.</td></tr></table></div><p>품수별 전용권은 부위와 관계없이 같은 품수에 쓰며 금화와 은화를 추가로 쓰지 않습니다. 장비를 재료로 쓰는 방식이 열려 있으면 같은 이름·같은 단수의 옵션부여 장비와 표시된 화폐를 내고 기존 옵션과 새 옵션 중 하나를 고릅니다.</p><ul><li><b>기존 옵션 유지를 골라도 재료는 소모됩니다.</b></li><li>선택창을 닫거나 다시 접속해도 선택은 남아 있습니다.</li><li>선택을 마칠 때까지 그 장비는 보호되어 다른 작업에 쓸 수 없습니다.</li></ul></section><section class=sub data-n="설린내의"><p>장성이남 (340, 104)의 <b>설린강화사</b>가 맡습니다. 옵션을 단계별로 골라 바꿀 수 있습니다.</p><p><b>운영 설정에 따라 사용 가능 여부가 달라집니다.</b></p><p><b>대상</b> 착용 중인 +1 이상 설린내의. +3이면 +1&#183;+2&#183;+3 옵션 중 하나를 고릅니다.</p><ol><li>설린내의를 착용하고 설린강화사에게 말을 걸어 <b>설린내의 옵션 재부여</b>를 누릅니다.</li><li>바꿀 단계의 옵션을 누릅니다.</li><li>재료를 고르고 <b>재부여 진행</b>을 누릅니다.</li><li>선택형이면 <b>기존 유지</b> 또는 <b>새 옵션 적용</b>을 고릅니다.</li></ol><div class=shots><figure><a href="사진/설린재부여_1_단계.png"><img src="사진/설린재부여_1_단계.png" alt="+3 설린내의에서는 세 단계 가운데 하나를 고릅니다."></a><figcaption>+3 설린내의에서는 세 단계 가운데 하나를 고릅니다.</figcaption></figure><figure><a href="사진/설린재부여_2_방법.png"><img src="사진/설린재부여_2_방법.png" alt="단계를 고르면 사용할 수 있는 재부여 방식이 나옵니다."></a><figcaption>단계를 고르면 사용할 수 있는 재부여 방식이 나옵니다.</figcaption></figure><figure><a href="사진/설린재부여_3_기존새옵션.png"><img src="사진/설린재부여_3_기존새옵션.png" alt="선택형은 기존과 새 옵션을 비교합니다."></a><figcaption>선택형은 기존과 새 옵션을 비교합니다.</figcaption></figure></div><div class=tw><table><tr><th>방법</th><th>재료</th><th>적용</th></tr><tr><td>강화권으로 바로 재부여</td><td>그 단계의 설린강화권 1장</td><td>새 옵션이 바로 적용됩니다.</td></tr><tr><td>강화권과 금화로 선택</td><td>그 단계의 설린강화권 1장과 금화</td><td>기존과 새 옵션 중에서 고릅니다.</td></tr><tr><td>전용 재부여권으로 선택</td><td>그 단계의 설린재부여권 1장</td><td>금화 없이 기존과 새 옵션 중에서 고릅니다.</td></tr></table></div><ul><li>고른 단계의 옵션만 바뀝니다. 다른 단계의 옵션과 강화단수는 그대로입니다.</li><li><b>기존 유지를 골라도 재료는 소모됩니다.</b></li><li>창을 닫았으면 같은 설린내의를 착용하고 재부여 메뉴를 다시 열어 이어서 고릅니다. 고르기 전에는 설린내의를 강화할 수 없습니다.</li></ul></section></article>
+<article id="topic-sullin" hidden><p>설린내의를 +1부터 +5까지 순서대로 올립니다. 성공할 때마다 그 단계의 옵션이 하나씩 더해지고 앞 단계 옵션은 남습니다.</p><p><b>대상</b> 착용 중인 남자&#183;여자 설린내의.</p><ol><li>장성이남 (340, 104)의 <b>설린강화사</b>에게 말을 겁니다.</li><li><b>설린내의 강화하기</b>를 누르고 방법을 고릅니다.</li><li>다음 단계의 재료와 금화를 확인하고 진행합니다.</li></ol><div class=shots><figure><a href="사진/설린강화_1_메뉴.png"><img src="사진/설린강화_1_메뉴.png" alt="설린강화사의 첫 메뉴입니다."></a><figcaption>설린강화사의 첫 메뉴입니다.</figcaption></figure><figure><a href="사진/설린강화_2_강화권제작.png"><img src="사진/설린강화_2_강화권제작.png" alt="강화권 제작 화면에서 필요한 재료를 볼 수 있습니다."></a><figcaption>강화권 제작 화면에서 필요한 재료를 볼 수 있습니다.</figcaption></figure><figure><a href="사진/설린강화_3_정보.png"><img src="사진/설린강화_3_정보.png" alt="장비 정보에서 합산된 옵션을 확인합니다."></a><figcaption>장비 정보에서 합산된 옵션을 확인합니다.</figcaption></figure></div><div class=tw><table><tr><th>방법</th><th>비용</th><th>실패하면</th></tr><tr><td>일반 강화</td><td>다음 단계의 재료와 금화</td><td>유지되거나 <b>파괴될 수 있습니다</b></td></tr><tr><td>파괴방지 강화</td><td>같은 재료와 두 배의 금화</td><td>장비가 유지됩니다. 성공 확률은 일반과 같습니다.</td></tr><tr><td>강화권으로 100% 강화</td><td>다음 단계의 설린강화권 1장</td><td>실패하지 않습니다</td></tr></table></div><h3>확률</h3><p>일반 강화와 파괴방지 강화의 성공률입니다.</p><div class=tw><table><tr><th>목표 단계</th><th>성공률</th></tr><tr><td>+1</td><td>30%</td></tr><tr><td>+2</td><td>30%</td></tr><tr><td>+3</td><td>20%</td></tr><tr><td>+4</td><td>15%</td></tr><tr><td>+5</td><td>15%</td></tr></table></div><p>일반 강화에 실패하면 10% 확률로 장비가 파괴됩니다.</p><ul><li>+2에서 +3으로 올릴 때는 설린3강화권을 씁니다.</li><li><b>설린내의 강화권 제작</b>은 같은 단계의 설린내의 1개와 표시된 재료로 강화권을 만듭니다. 넣은 설린내의는 사라집니다.</li></ul></article>
+  <article id="topic-encyclopedia" hidden><p>몬스터에게서 얻는 장비와 주요 착용 장비의 단수별 능력치, 승급 옵션, 착용 효과를 확인할 수 있습니다.</p><p><a href="../gear/">장비 도감 열기</a></p></article></main>
+</div>
+<script>
+const links = [...document.querySelectorAll("[data-page]")];
+const groups = [...document.querySelectorAll(".nav-group")];
+const subButtons = [...document.querySelectorAll("[data-sub]")];
+const subNav = document.querySelector(".subnav");
+const subPages = [...document.querySelectorAll("#topic-reroll .sub")];
+const search = document.querySelector(".filter");
+const empty = document.querySelector(".empty");
+const legacy = new Map(links.filter(button => button.hasAttribute("data-legacy"))
+    .map(button => [button.dataset.legacy, button.dataset.page]));
+function openGuide(page, sub, updateAddress = false) {
+    const selected = links.find(button => button.dataset.page === page) || links[0];
+    page = selected.dataset.page;
+    const showSullin = page === "reroll" && sub === "sullin";
+    for (const button of links) {
+        if (button === selected) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+        document.getElementById("topic-" + button.dataset.page).hidden = button !== selected;
+    }
+    document.getElementById("heading").textContent = selected.firstChild.textContent.trim();
+    subNav.hidden = page !== "reroll";
+    subPages[0].hidden = showSullin;
+    subPages[1].hidden = !showSullin;
+    for (const button of subButtons) {
+        button.setAttribute("aria-pressed", String((button.dataset.sub === "sullin") === showSullin));
+    }
+    if (updateAddress) {
+        history.replaceState(null, "", "#" + page + (showSullin ? "/sullin" : ""));
+    }
+    window.scrollTo(0, 0);
+}
+function fromAddress() {
+    const [page, sub] = location.hash.slice(1).split("/");
+    openGuide(legacy.get(page) || page, sub);
+}
+links.forEach(button => button.onclick = () => openGuide(button.dataset.page, null, true));
+subButtons.forEach(button => button.onclick = () => openGuide("reroll", button.dataset.sub, true));
+search.oninput = () => {
+    const words = search.value.trim().toLowerCase().split(/\s+/);
+    links.forEach(button => {
+        const terms = (button.textContent + " " + button.dataset.keywords).toLowerCase();
+        button.hidden = !words.every(word => terms.includes(word));
+    });
+    groups.forEach(group => group.hidden = !group.querySelector(".page:not([hidden])"));
+    empty.hidden = links.some(button => !button.hidden);
+};
+search.onkeydown = event => {
+    if (event.key === "Enter") {
+        const first = links.find(button => !button.hidden);
+        if (first) first.click();
+    }
+};
+window.addEventListener("hashchange", fromAddress);
+fromAddress();
+</script>
+</body>
+</html>
