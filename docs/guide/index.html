@@ -23,6 +23,7 @@ a{color:var(--gold)}
 .nav-group + .nav-group{margin-top:15px}
 .group{margin:0 0 8px;padding-left:11px;color:var(--label);font-weight:bold;font-size:13px}
 .page{width:100%;display:flex;align-items:center;justify-content:space-between;background:transparent;color:#d5c8ad;border:1px solid transparent;border-radius:5px;padding:9px 10px;text-align:left;margin:1px 0}
+a.page{text-decoration:none}
 .page span{color:#968357}
 .page[aria-current="page"]{color:#f8df9f;background:#46371d;border-color:#785e2d;font-weight:bold}
 button:hover{filter:brightness(1.12)}
@@ -57,7 +58,8 @@ th{background:#2a2418;color:#f2d28a}
     <input class="filter" type="search" placeholder="가이드 검색" aria-label="가이드 검색" autocomplete="off">
     <nav aria-label="가이드 목차">
       <section class="nav-group"><p class="group">공방</p><div class="nav-pages"><button class="page" data-page="enhancement" data-keywords="단수강화 보조 아이템 초재부" data-legacy="0">강화<span aria-hidden="true">›</span></button><button class="page" data-page="sockets" data-keywords="개방 장착 초기화 복구" data-legacy="1">소켓<span aria-hidden="true">›</span></button><button class="page" data-page="grant" data-keywords="일반 확정 첫 옵션" data-legacy="2">옵션부여<span aria-hidden="true">›</span></button><button class="page" data-page="armor" data-keywords="갑박 투구 신발 옵션표 방어구 방어력 확률 정확도 회피 흡혈 치명타">갑박·투구·신발 옵션<span aria-hidden="true">›</span></button><button class="page" data-page="reroll" data-keywords="설린내의 일반 장비 재부여권 기존 유지" data-legacy="3">옵션재부여<span aria-hidden="true">›</span></button><button class="page" data-page="sullin" data-keywords="설린강화사 강화권 제작 장성이남" data-legacy="4">설린내의 업그레이드<span aria-hidden="true">›</span></button></div></section>
-      <section class="nav-group"><p class="group">아이템</p><div class="nav-pages"><button class="page" data-page="encyclopedia" data-keywords="아이템 도감 장비 드랍 세트 眞 승급 강화">장비 도감<span aria-hidden="true">›</span></button></div></section><p class="empty" hidden>검색 결과가 없습니다.</p>
+      <section class="nav-group"><p class="group">아이템</p><div class="nav-pages"><a class="page" id="gear-link" href="../gear/" data-keywords="아이템 도감 장비 드랍 세트 眞 승급 강화">장비 도감<span aria-hidden="true">›</span></a></div></section>
+      <p class="empty" hidden>검색 결과가 없습니다.</p>
     </nav>
   </aside>
   <main class="content">
@@ -73,10 +75,12 @@ th{background:#2a2418;color:#f2d28a}
 <article id="topic-armor" hidden><p>갑박·투구·신발에 옵션을 부여하거나 재부여할 때 나오는 옵션과 확률입니다. 일반 부여와 확정 부여, 재부여 모두 같은 표를 씁니다.</p><ol><li><b>방어력</b>은 반드시 붙습니다.</li><li><b>기본 옵션</b>이 하나 붙습니다.</li><li>10% 확률로 <b>추가 옵션</b>이 더 붙습니다.</li></ol><p class=note>자세보정·자세유지·공격속도는 마이너스로 붙습니다.</p><h3>1. 방어력</h3><p>갑박은 팔방어력, 투구는 머리방어력, 신발은 다리방어력이 붙습니다.</p><div class='tw'><table><thead><tr><th scope='col'>구간</th><th scope='col'>3품</th><th scope='col'>4품</th><th scope='col'>5품</th><th scope='col'>6품</th><th scope='col'>7품</th></tr></thead><tbody><tr><td>일반</td><td>110~199<br>93.7%</td><td>90~199<br>98.6%</td><td>80~199<br>99.3%</td><td>70~199<br>99.8%</td><td>50~150<br>100%</td></tr><tr><td>높음</td><td>200~399<br>6.2%</td><td>200~330<br>1.4%</td><td>200~270<br>0.7%</td><td>200~210<br>0.2%</td><td>-</td></tr><tr><td>최고</td><td>400~450<br>0.1%</td><td>-</td><td>-</td><td>-</td><td>-</td></tr></tbody></table></div><p>신발은 최대 방어력이 더 높습니다. 4품 370, 5품 310, 6품 220, 7품 160까지 나옵니다. 3품은 같습니다.</p><h3>2. 기본 옵션</h3><p>아래 열 가지 중 하나가 붙습니다.</p><div class='tw'><table><thead><tr><th scope='col'>옵션</th><th scope='col'>나올 확률</th><th scope='col'>3품</th><th scope='col'>4품</th><th scope='col'>5품</th><th scope='col'>6품</th><th scope='col'>7품</th></tr></thead><tbody><tr><td>정확도</td><td>28.41%</td><td>1~40</td><td>1~35</td><td>1~30</td><td>1~20</td><td>1~13</td></tr><tr><td>회피</td><td>28.41%</td><td>1~40</td><td>1~35</td><td>1~30</td><td>1~20</td><td>1~13</td></tr><tr><td>자세보정</td><td>13.51%</td><td>-1~-3</td><td>-1~-3</td><td>-1~-2</td><td>-1~-2</td><td>-1</td></tr><tr><td>자세유지</td><td>9.26%</td><td>-1~-2</td><td>-1~-2</td><td>-1~-2</td><td>-1~-2</td><td>-1</td></tr><tr><td>치명타율</td><td>8.55%</td><td>1~3%</td><td>1~2%</td><td>1~2%</td><td>1%</td><td>1%</td></tr><tr><td>감소발동</td><td>8.55%</td><td>1~3%</td><td>1~2%</td><td>1~2%</td><td>1%</td><td>1%</td></tr><tr><td>치명타대미지</td><td>1.04%</td><td>1~10%</td><td>1~8%</td><td>1~6%</td><td>1~4%</td><td>1~4%</td></tr><tr><td>감소대미지</td><td>1.04%</td><td>1~10%</td><td>1~8%</td><td>1~6%</td><td>1~4%</td><td>1~4%</td></tr><tr><td>흡혈</td><td>1.04%</td><td>1~10%</td><td>1~8%</td><td>1~6%</td><td>1~4%</td><td>1~4%</td></tr><tr><td>공격속도</td><td>0.20%</td><td>-1</td><td>-1</td><td>-1</td><td>-1</td><td>-1</td></tr></tbody></table></div><h3>기본 옵션 등급</h3><p>높은 값은 중간이나 희귀 등급에서 나옵니다.</p><div class='tw'><table><thead><tr><th scope='col'>등급</th><th scope='col'>나올 확률</th><th scope='col'>정확도·회피</th><th scope='col'>자세보정</th><th scope='col'>자세유지</th><th scope='col'>치명타율·감소발동</th><th scope='col'>치명타대미지·감소대미지·흡혈</th><th scope='col'>공격속도</th></tr></thead><tbody><tr><td>일반</td><td>88.5%</td><td>최대치의 35%까지</td><td>-1</td><td>-1</td><td>1%</td><td>나오지 않음</td><td>나오지 않음</td></tr><tr><td>중간</td><td>10%</td><td>최대치의 65%까지</td><td>나오지 않음</td><td>-2 (7품 -1)</td><td>나오지 않음</td><td>1~4%</td><td>나오지 않음</td></tr><tr><td>희귀</td><td>1.5%</td><td>최대치까지</td><td>3·4품 -2~-3, 5·6품 -2, 7품 -1</td><td>나오지 않음</td><td>3품 2~3%, 4·5품 2%, 6·7품 1%</td><td>품수별 최대치까지</td><td>-1</td></tr></tbody></table></div><h3>3. 추가 옵션</h3><p>전체 확률은 옵션을 한 번 부여할 때 나올 확률입니다. 세 가지를 합하면 10%입니다.</p><div class='tw'><table><thead><tr><th scope='col'>추가 옵션</th><th scope='col'>전체 확률</th><th scope='col'>3품</th><th scope='col'>4품</th><th scope='col'>5품</th><th scope='col'>6품</th><th scope='col'>7품</th></tr></thead><tbody><tr><td>정확도 + 회피 (합계)</td><td>8.6%</td><td>1~40</td><td>1~35</td><td>1~30</td><td>1~20</td><td>1~13</td></tr><tr><td>몸통공격력</td><td>0.7%</td><td>1~100</td><td>1~80</td><td>1~60</td><td>1~40</td><td>1~20</td></tr><tr><td>몸통방어력</td><td>0.7%</td><td>1~100</td><td>1~80</td><td>1~60</td><td>1~40</td><td>1~20</td></tr></tbody></table></div><p>정확도와 회피는 합계를 반씩 나눠 붙습니다. 기본 옵션이 같은 종류면 서로 더해집니다. 몸통공격력과 몸통방어력의 절반을 넘는 값은 추가 옵션 중에서도 희귀 등급에서만 나옵니다.</p></article>
 <article id="topic-reroll" hidden><p>이미 붙은 옵션을 새 옵션으로 다시 뽑습니다.</p><section class=sub data-n="일반 장비"><p><b>대상</b> 옵션부여를 마친 3품~7품 장비.</p><p>일반 장비 옵션재부여는 운영 설정에 따라 사용 가능 여부가 달라집니다.</p><ol><li>공방의 <b>옵션 재부여</b> 탭에서 장비를 고릅니다.</li><li><b>일반 재부여</b> 또는 <b>고급 재부여</b>를 누릅니다.</li><li>확인창에서 현재 옵션과 재료를 보고 <b>확인</b>을 누릅니다.</li><li>고급이면 이어서 열리는 창에서 <b>기존 옵션 유지</b>와 <b>새 옵션 적용</b> 중 하나를 고릅니다.</li></ol><div class=shots><figure><a href="사진/재부여_1_선택.png"><img src="사진/재부여_1_선택.png" alt="일반과 고급의 차이가 버튼 위에 나옵니다."></a><figcaption>일반과 고급의 차이가 버튼 위에 나옵니다.</figcaption></figure><figure><a href="사진/재부여_2_확인.png"><img src="사진/재부여_2_확인.png" alt="현재 옵션과 필요한 재료를 확인합니다."></a><figcaption>현재 옵션과 필요한 재료를 확인합니다.</figcaption></figure><figure><a href="사진/재부여_3_기존새옵션.png"><img src="사진/재부여_3_기존새옵션.png" alt="고급은 두 옵션을 비교한 뒤 고릅니다."></a><figcaption>고급은 두 옵션을 비교한 뒤 고릅니다.</figcaption></figure></div><div class=tw><table><tr><th>방법</th><th>재료</th><th>적용</th></tr><tr><td>일반</td><td>품수별 전용권 1장 또는 품수&#183;부위별 재부여권과 표시된 화폐</td><td>새 옵션으로 바로 바뀝니다. 이전 옵션으로 되돌릴 수 없습니다.</td></tr><tr><td>고급</td><td>품수별 고급 전용권 1장 또는 품수&#183;부위별 고급 재부여권과 표시된 화폐</td><td>기존 옵션과 새 옵션 중에서 고릅니다.</td></tr></table></div><p>품수별 전용권은 부위와 관계없이 같은 품수에 쓰며 금화와 은화를 추가로 쓰지 않습니다. 장비를 재료로 쓰는 방식이 열려 있으면 같은 이름·같은 단수의 옵션부여 장비와 표시된 화폐를 내고 기존 옵션과 새 옵션 중 하나를 고릅니다.</p><ul><li><b>기존 옵션 유지를 골라도 재료는 소모됩니다.</b></li><li>선택창을 닫거나 다시 접속해도 선택은 남아 있습니다.</li><li>선택을 마칠 때까지 그 장비는 보호되어 다른 작업에 쓸 수 없습니다.</li></ul></section><section class=sub data-n="설린내의"><p>장성이남 (340, 104)의 <b>설린강화사</b>가 맡습니다. 옵션을 단계별로 골라 바꿀 수 있습니다.</p><p><b>운영 설정에 따라 사용 가능 여부가 달라집니다.</b></p><p><b>대상</b> 착용 중인 +1 이상 설린내의. +3이면 +1&#183;+2&#183;+3 옵션 중 하나를 고릅니다.</p><ol><li>설린내의를 착용하고 설린강화사에게 말을 걸어 <b>설린내의 옵션 재부여</b>를 누릅니다.</li><li>바꿀 단계의 옵션을 누릅니다.</li><li>재료를 고르고 <b>재부여 진행</b>을 누릅니다.</li><li>선택형이면 <b>기존 유지</b> 또는 <b>새 옵션 적용</b>을 고릅니다.</li></ol><div class=shots><figure><a href="사진/설린재부여_1_단계.png"><img src="사진/설린재부여_1_단계.png" alt="+3 설린내의에서는 세 단계 가운데 하나를 고릅니다."></a><figcaption>+3 설린내의에서는 세 단계 가운데 하나를 고릅니다.</figcaption></figure><figure><a href="사진/설린재부여_2_방법.png"><img src="사진/설린재부여_2_방법.png" alt="단계를 고르면 사용할 수 있는 재부여 방식이 나옵니다."></a><figcaption>단계를 고르면 사용할 수 있는 재부여 방식이 나옵니다.</figcaption></figure><figure><a href="사진/설린재부여_3_기존새옵션.png"><img src="사진/설린재부여_3_기존새옵션.png" alt="선택형은 기존과 새 옵션을 비교합니다."></a><figcaption>선택형은 기존과 새 옵션을 비교합니다.</figcaption></figure></div><div class=tw><table><tr><th>방법</th><th>재료</th><th>적용</th></tr><tr><td>강화권으로 바로 재부여</td><td>그 단계의 설린강화권 1장</td><td>새 옵션이 바로 적용됩니다.</td></tr><tr><td>강화권과 금화로 선택</td><td>그 단계의 설린강화권 1장과 금화</td><td>기존과 새 옵션 중에서 고릅니다.</td></tr><tr><td>전용 재부여권으로 선택</td><td>그 단계의 설린재부여권 1장</td><td>금화 없이 기존과 새 옵션 중에서 고릅니다.</td></tr></table></div><ul><li>고른 단계의 옵션만 바뀝니다. 다른 단계의 옵션과 강화단수는 그대로입니다.</li><li><b>기존 유지를 골라도 재료는 소모됩니다.</b></li><li>창을 닫았으면 같은 설린내의를 착용하고 재부여 메뉴를 다시 열어 이어서 고릅니다. 고르기 전에는 설린내의를 강화할 수 없습니다.</li></ul></section></article>
 <article id="topic-sullin" hidden><p>설린내의를 +1부터 +5까지 순서대로 올립니다. 성공할 때마다 그 단계의 옵션이 하나씩 더해지고 앞 단계 옵션은 남습니다.</p><p><b>대상</b> 착용 중인 남자&#183;여자 설린내의.</p><ol><li>장성이남 (340, 104)의 <b>설린강화사</b>에게 말을 겁니다.</li><li><b>설린내의 강화하기</b>를 누르고 방법을 고릅니다.</li><li>다음 단계의 재료와 금화를 확인하고 진행합니다.</li></ol><div class=shots><figure><a href="사진/설린강화_1_메뉴.png"><img src="사진/설린강화_1_메뉴.png" alt="설린강화사의 첫 메뉴입니다."></a><figcaption>설린강화사의 첫 메뉴입니다.</figcaption></figure><figure><a href="사진/설린강화_2_강화권제작.png"><img src="사진/설린강화_2_강화권제작.png" alt="강화권 제작 화면에서 필요한 재료를 볼 수 있습니다."></a><figcaption>강화권 제작 화면에서 필요한 재료를 볼 수 있습니다.</figcaption></figure><figure><a href="사진/설린강화_3_정보.png"><img src="사진/설린강화_3_정보.png" alt="장비 정보에서 합산된 옵션을 확인합니다."></a><figcaption>장비 정보에서 합산된 옵션을 확인합니다.</figcaption></figure></div><div class=tw><table><tr><th>방법</th><th>비용</th><th>실패하면</th></tr><tr><td>일반 강화</td><td>다음 단계의 재료와 금화</td><td>유지되거나 <b>파괴될 수 있습니다</b></td></tr><tr><td>파괴방지 강화</td><td>같은 재료와 두 배의 금화</td><td>장비가 유지됩니다. 성공 확률은 일반과 같습니다.</td></tr><tr><td>강화권으로 100% 강화</td><td>다음 단계의 설린강화권 1장</td><td>실패하지 않습니다</td></tr></table></div><h3>확률</h3><p>일반 강화와 파괴방지 강화의 성공률입니다.</p><div class=tw><table><tr><th>목표 단계</th><th>성공률</th></tr><tr><td>+1</td><td>30%</td></tr><tr><td>+2</td><td>30%</td></tr><tr><td>+3</td><td>20%</td></tr><tr><td>+4</td><td>15%</td></tr><tr><td>+5</td><td>15%</td></tr></table></div><p>일반 강화에 실패하면 10% 확률로 장비가 파괴됩니다.</p><ul><li>+2에서 +3으로 올릴 때는 설린3강화권을 씁니다.</li><li><b>설린내의 강화권 제작</b>은 같은 단계의 설린내의 1개와 표시된 재료로 강화권을 만듭니다. 넣은 설린내의는 사라집니다.</li></ul></article>
-  <article id="topic-encyclopedia" hidden><p>몬스터에게서 얻는 장비와 주요 착용 장비의 단수별 능력치, 승급 옵션, 착용 효과를 확인할 수 있습니다.</p><p><a href="../gear/">장비 도감 열기</a></p></article></main>
+  </main>
 </div>
 <script>
 const links = [...document.querySelectorAll("[data-page]")];
+const menuEntries = [...document.querySelectorAll(".page[data-keywords]")];
+const gearLink = document.getElementById("gear-link");
 const groups = [...document.querySelectorAll(".nav-group")];
 const subButtons = [...document.querySelectorAll("[data-sub]")];
 const subNav = document.querySelector(".subnav");
@@ -108,22 +112,26 @@ function openGuide(page, sub, updateAddress = false) {
 }
 function fromAddress() {
     const [page, sub] = location.hash.slice(1).split("/");
+    if (page === "encyclopedia") {
+        location.replace(gearLink.href);
+        return;
+    }
     openGuide(legacy.get(page) || page, sub);
 }
 links.forEach(button => button.onclick = () => openGuide(button.dataset.page, null, true));
 subButtons.forEach(button => button.onclick = () => openGuide("reroll", button.dataset.sub, true));
 search.oninput = () => {
     const words = search.value.trim().toLowerCase().split(/\s+/);
-    links.forEach(button => {
+    menuEntries.forEach(button => {
         const terms = (button.textContent + " " + button.dataset.keywords).toLowerCase();
         button.hidden = !words.every(word => terms.includes(word));
     });
     groups.forEach(group => group.hidden = !group.querySelector(".page:not([hidden])"));
-    empty.hidden = links.some(button => !button.hidden);
+    empty.hidden = menuEntries.some(button => !button.hidden);
 };
 search.onkeydown = event => {
     if (event.key === "Enter") {
-        const first = links.find(button => !button.hidden);
+        const first = menuEntries.find(button => !button.hidden);
         if (first) first.click();
     }
 };
