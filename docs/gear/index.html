@@ -24,6 +24,10 @@ main.frame{padding-bottom:56px}
 .intro{padding:27px 0 22px}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(30px,4.1vw,46px);letter-spacing:-.05em;color:#f5dfb0;line-height:1.2}
+.dungeons{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dungeons button{min-height:36px;padding:5px 11px;background:var(--panel);color:var(--fg);white-space:nowrap;font-size:13px}
+.dungeons button:hover{background:var(--soft)}
+.dungeons button[aria-pressed="true"]{background:#49351c;border-color:#a17a3e;color:var(--bright);font-weight:700}
 .layout{display:grid;grid-template-columns:minmax(268px,33%) minmax(0,1fr);gap:22px;align-items:start}
 .catalog,.sheet{min-width:0;background:var(--panel);border:1px solid var(--edge);border-radius:11px;overflow:hidden}
 .controls{padding:17px;display:grid;gap:11px}
@@ -115,11 +119,11 @@ dialog::backdrop{background:#100d09ba}
 <!-- catalog-panel -->
 <main class="frame">
   <section class="intro"><h1>장비 도감</h1></section>
+  <div class="dungeons" id="dungeons" role="group" aria-label="던전·지역 선택"></div>
   <div class="layout">
     <aside class="catalog" aria-label="장비 목록">
       <div class="controls">
         <div><label for="query">장비 검색</label><input id="query" type="search" autocomplete="off" placeholder="장비, 세트, 몬스터 이름"></div>
-        <div><label for="dungeon">던전·획득처</label><select id="dungeon"><option value="">전체 획득처</option></select></div>
         <div class="filters">
           <div><label for="kind">부위</label><select id="kind"><option value="">모든 부위</option></select></div>
           <div><label for="rank">품수</label><select id="rank"><option value="">모든 품수</option></select></div>
@@ -200,7 +204,7 @@ const selectedFromHash=()=>{
 };
 const writeSelection=name=>history.replaceState(null,'','#'+hashPrefix+encodeURIComponent(name));
 let selected=data.items.find(item=>item.name===selectedFromHash())||data.items[0];
-let stage=0,mode='all';
+let stage=0,mode='all',dungeon='';
 const itemsByName=new Map(data.items.map(item=>[item.name,item]));
 const groupsForItem=new Map(data.items.map(item=>{
   const groups=new Set([item.family,...item.drops.map(place=>place.dungeon||place.zone)].filter(Boolean));
@@ -239,7 +243,7 @@ function filterProperties(){
   return data.items.filter(item=>{
     if(byId('kind').value&&item.kind!==byId('kind').value)return false;
     if(byId('rank').value&&String(item.rank)!==byId('rank').value)return false;
-    if(byId('dungeon').value&&!groupsForItem.get(item).has(byId('dungeon').value))return false;
+    if(dungeon&&!groupsForItem.get(item).has(dungeon))return false;
     if(mode==='drops'&&item.drops.length===0)return false;
     if(mode==='upgrade'&&(!item.upgrade||item.upgrade.base))return false;
     if(mode==='set'&&!item.set)return false;
@@ -269,9 +273,8 @@ function renderList(){
   if(results.length&&!results.includes(selected)){selected=results[0];stage=0;}
   if(!results.length)selected=null;
   const list=byId('results');
-  const filter=byId('dungeon').value;
   const groups=[];
-  for(const group of filter?[filter]:groupOrder){
+  for(const group of dungeon?[dungeon]:groupOrder){
     const matches=results.filter(item=>groupsForItem.get(item).has(group));
     if(!matches.length)continue;
     const section=node('section',undefined,'list-group');
@@ -439,7 +442,7 @@ function acquisition(item){
 function navigate(name){
   const found=data.items.find(item=>item.name===name);
   if(!found)return;
-  byId('query').value='';byId('kind').value='';byId('rank').value='';byId('dungeon').value='';setMode('all');
+  byId('query').value='';byId('kind').value='';byId('rank').value='';setDungeon('');setMode('all');
   selected=found;stage=0;writeSelection(name);renderList();
   const active=byId('results').querySelector('[aria-current=true]');
   if(active)active.scrollIntoView({block:'nearest'});
@@ -514,16 +517,24 @@ function setMode(next){
   mode=next;
   for(const button of root.querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
 }
+function setDungeon(next){
+  dungeon=next;
+  for(const button of byId('dungeons').children)button.setAttribute('aria-pressed',String(button.value===dungeon));
+}
 for(const label of new Set(data.items.map(item=>item.kind))){
   const option=node('option',label);option.value=label;byId('kind').append(option);
 }
 for(const rank of [...new Set(data.items.map(item=>item.rank).filter(Boolean))].sort((a,b)=>a-b)){
   const option=node('option',rank+'품');option.value=rank;byId('rank').append(option);
 }
-for(const label of groupOrder){
-  const option=node('option',label);option.value=label;byId('dungeon').append(option);
+for(const label of ['',...groupOrder]){
+  const button=node('button',label||'전체');
+  button.type='button';button.value=label;
+  button.addEventListener('click',()=>{setDungeon(label);renderList();});
+  byId('dungeons').append(button);
 }
-for(const [field,event] of [['query','input'],['kind','change'],['rank','change'],['dungeon','change']])byId(field).addEventListener(event,()=>renderList());
+setDungeon('');
+for(const [field,event] of [['query','input'],['kind','change'],['rank','change']])byId(field).addEventListener(event,()=>renderList());
 for(const button of root.querySelectorAll('[data-mode]'))button.addEventListener('click',()=>{setMode(button.dataset.mode);renderList();});
 byId('compare').addEventListener('click',()=>{
   const [left,right]=compareSides;
