@@ -97,6 +97,8 @@ dialog::backdrop{background:#100d09ba}
 .compare-pick{min-width:0;display:grid;gap:5px;margin:0;padding:5px 8px 8px;border:1px solid var(--edge);border-radius:7px}
 .compare-pick legend{color:var(--muted);padding:0 3px;font-size:12px}
 .compare-pick input,.compare-pick select{width:100%;min-width:0;min-height:34px;padding:4px 6px;font-size:13px}
+.compare-item-info{display:flex;align-items:center;gap:7px;min-height:36px;color:var(--muted);font-size:12px}
+.compare-item-info .icon{flex:none}
 .compare-table{margin-top:9px;table-layout:fixed;font-size:13px}
 .compare-table th,.compare-table td{padding:4px 4px;overflow-wrap:anywhere}
 .compare-table th:first-child{width:38%;text-align:left}
@@ -157,11 +159,13 @@ dialog::backdrop{background:#100d09ba}
   <div class="compare-body">
     <div class="compare-picks">
       <fieldset class="compare-pick"><legend>기준 장비</legend>
+        <div id="left-preview" class="compare-item-info"><span class="icon" id="left-icon"></span><span id="left-meta"></span></div>
         <input id="left-search" type="search" aria-label="기준 장비 검색" placeholder="이름 검색" autocomplete="off">
         <select id="left-item" aria-label="기준 장비"></select>
         <select id="left-stage" aria-label="기준 단수"></select>
       </fieldset>
       <fieldset class="compare-pick"><legend>비교 장비</legend>
+        <div id="right-preview" class="compare-item-info"><span class="icon" id="right-icon"></span><span id="right-meta"></span></div>
         <input id="right-search" type="search" aria-label="비교 장비 검색" placeholder="이름 검색" autocomplete="off">
         <select id="right-item" aria-label="비교 장비"></select>
         <select id="right-stage" aria-label="비교 단수"></select>
@@ -342,11 +346,13 @@ function statsTable(item){
   byId('stage-note').hidden=byId('stages').hidden;
 }
 const compareSides=['left','right'].map(side=>({
-  search:byId(side+'-search'),item:byId(side+'-item'),stage:byId(side+'-stage')
+  search:byId(side+'-search'),item:byId(side+'-item'),stage:byId(side+'-stage'),
+  preview:byId(side+'-preview'),icon:byId(side+'-icon'),meta:byId(side+'-meta')
 }));
+let compareKind='';
 function setCompareItems(side,preferred){
   const query=norm(side.search.value);
-  const matches=data.items.filter(item=>item.kind!=='보물'&&norm(item.name).includes(query));
+  const matches=data.items.filter(item=>item.kind===compareKind&&norm(item.name).includes(query));
   side.item.replaceChildren(...matches.map(item=>{
     const option=node('option',item.name);option.value=item.name;return option;
   }));
@@ -363,7 +369,17 @@ function setCompareStages(side,current){
   if(item)side.stage.value=Math.min(current,item.maxStage);
 }
 function renderComparison(){
-  const [left,right]=compareSides.map(side=>({item:itemsByName.get(side.item.value),stage:Number(side.stage.value)}));
+  const [left,right]=compareSides.map(side=>{
+    const item=itemsByName.get(side.item.value);
+    side.preview.hidden=!item;
+    if(item&&side.preview.dataset.item!==item.name){
+      setIcon(side.icon,item);
+      side.icon.hidden=!side.icon.firstChild;
+      side.meta.textContent=[item.kind,item.rank&&item.rank+'품'].filter(Boolean).join(' · ');
+      side.preview.dataset.item=item.name;
+    }
+    return {item,stage:Number(side.stage.value)};
+  });
   const target=byId('comparison-result');
   if(!left.item||!right.item){
     target.replaceChildren(node('p','비교할 장비를 두 개 고르세요.','sub'));return;
@@ -505,6 +521,7 @@ for(const [field,event] of [['query','input'],['kind','change'],['rank','change'
 for(const button of document.querySelectorAll('[data-mode]'))button.addEventListener('click',()=>{setMode(button.dataset.mode);renderList();});
 byId('compare').addEventListener('click',()=>{
   const [left,right]=compareSides;
+  compareKind=selected.kind;
   left.search.value='';right.search.value='';
   setCompareItems(left,selected.name);setCompareItems(right,selected.name);
   setCompareStages(left,stage);
