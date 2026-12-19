@@ -56,6 +56,10 @@ th{background:#2a2418;color:#f2d28a}
 .sitemap-group a{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:5px;color:var(--text);text-decoration:none}
 .sitemap-group a:hover{background:#2a2418;color:var(--gold)}
 @media(max-width:760px){.sitemap-grid{grid-template-columns:minmax(0,1fr);gap:9px}.sitemap-group ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#topic-dungeon-daily h3{margin:27px 0 10px;color:#f2d28a;font-size:20px}
+#topic-dungeon-daily .daily-shots{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#topic-dungeon-daily figure img{height:auto;max-height:360px;object-fit:contain}
+@media(max-width:520px){#topic-dungeon-daily .daily-shots{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -66,6 +70,7 @@ th{background:#2a2418;color:#f2d28a}
     <nav aria-label="가이드 목차">
       <section class="nav-group"><p class="group">공방</p><div class="nav-pages"><button class="page" data-page="enhancement" data-keywords="단수강화 보조 아이템 초재부" data-legacy="0">강화<span aria-hidden="true">›</span></button><button class="page" data-page="sockets" data-keywords="개방 장착 초기화 복구" data-legacy="1">소켓<span aria-hidden="true">›</span></button><button class="page" data-page="grant" data-keywords="일반 확정 첫 옵션" data-legacy="2">옵션부여<span aria-hidden="true">›</span></button><button class="page" data-page="armor" data-keywords="갑박 투구 신발 옵션표 방어구 방어력 확률 정확도 회피 흡혈 치명타">갑박·투구·신발 옵션<span aria-hidden="true">›</span></button><button class="page" data-page="reroll" data-keywords="설린내의 일반 장비 재부여권 기존 유지" data-legacy="3">옵션재부여<span aria-hidden="true">›</span></button><button class="page" data-page="sullin" data-keywords="설린강화사 강화권 제작 장성이남" data-legacy="4">설린내의 업그레이드<span aria-hidden="true">›</span></button></div></section>
       <section class="nav-group"><p class="group">아이템</p><div class="nav-pages"><button class="page" type="button" data-page="encyclopedia" data-keywords="아이템 도감 장비 드랍 세트 眞 승급 강화">장비 도감<span aria-hidden="true">›</span></button></div></section>
+      <section class="nav-group"><p class="group">던전</p><div class="nav-pages"><button class="page" type="button" data-page="dungeon-daily" data-keywords="일일퀘스트 던전퀘스트 여우굴 왕릉 극락사 태극검문 황금사막 황룡계곡 신라왕릉 금화 포인트 협객지환 장성이남">던전 일일퀘스트<span aria-hidden="true">›</span></button></div></section>
       <p class="empty" hidden>검색 결과가 없습니다.</p>
     </nav>
   </aside>
@@ -82,6 +87,62 @@ th{background:#2a2418;color:#f2d28a}
 <article id="topic-armor" hidden><p>갑박·투구·신발에 옵션을 부여하거나 재부여할 때 나오는 옵션과 확률입니다. 일반 부여와 확정 부여, 재부여 모두 같은 표를 씁니다.</p><ol><li><b>방어력</b>은 반드시 붙습니다.</li><li><b>기본 옵션</b>이 하나 붙습니다.</li><li>10% 확률로 <b>추가 옵션</b>이 더 붙습니다.</li></ol><p class=note>자세보정·자세유지·공격속도는 마이너스로 붙습니다.</p><h3>1. 방어력</h3><p>갑박은 팔방어력, 투구는 머리방어력, 신발은 다리방어력이 붙습니다.</p><div class='tw'><table><thead><tr><th scope='col'>구간</th><th scope='col'>3품</th><th scope='col'>4품</th><th scope='col'>5품</th><th scope='col'>6품</th><th scope='col'>7품</th></tr></thead><tbody><tr><td>일반</td><td>110~199<br>93.7%</td><td>90~199<br>98.6%</td><td>80~199<br>99.3%</td><td>70~199<br>99.8%</td><td>50~150<br>100%</td></tr><tr><td>높음</td><td>200~399<br>6.2%</td><td>200~330<br>1.4%</td><td>200~270<br>0.7%</td><td>200~210<br>0.2%</td><td>-</td></tr><tr><td>최고</td><td>400~450<br>0.1%</td><td>-</td><td>-</td><td>-</td><td>-</td></tr></tbody></table></div><p>신발은 최대 방어력이 더 높습니다. 4품 370, 5품 310, 6품 220, 7품 160까지 나옵니다. 3품은 같습니다.</p><h3>2. 기본 옵션</h3><p>아래 열 가지 중 하나가 붙습니다.</p><div class='tw'><table><thead><tr><th scope='col'>옵션</th><th scope='col'>나올 확률</th><th scope='col'>3품</th><th scope='col'>4품</th><th scope='col'>5품</th><th scope='col'>6품</th><th scope='col'>7품</th></tr></thead><tbody><tr><td>정확도</td><td>28.41%</td><td>1~40</td><td>1~35</td><td>1~30</td><td>1~20</td><td>1~13</td></tr><tr><td>회피</td><td>28.41%</td><td>1~40</td><td>1~35</td><td>1~30</td><td>1~20</td><td>1~13</td></tr><tr><td>자세보정</td><td>13.51%</td><td>-1~-3</td><td>-1~-3</td><td>-1~-2</td><td>-1~-2</td><td>-1</td></tr><tr><td>자세유지</td><td>9.26%</td><td>-1~-2</td><td>-1~-2</td><td>-1~-2</td><td>-1~-2</td><td>-1</td></tr><tr><td>치명타율</td><td>8.55%</td><td>1~3%</td><td>1~2%</td><td>1~2%</td><td>1%</td><td>1%</td></tr><tr><td>감소발동</td><td>8.55%</td><td>1~3%</td><td>1~2%</td><td>1~2%</td><td>1%</td><td>1%</td></tr><tr><td>치명타대미지</td><td>1.04%</td><td>1~10%</td><td>1~8%</td><td>1~6%</td><td>1~4%</td><td>1~4%</td></tr><tr><td>감소대미지</td><td>1.04%</td><td>1~10%</td><td>1~8%</td><td>1~6%</td><td>1~4%</td><td>1~4%</td></tr><tr><td>흡혈</td><td>1.04%</td><td>1~10%</td><td>1~8%</td><td>1~6%</td><td>1~4%</td><td>1~4%</td></tr><tr><td>공격속도</td><td>0.20%</td><td>-1</td><td>-1</td><td>-1</td><td>-1</td><td>-1</td></tr></tbody></table></div><h3>기본 옵션 등급</h3><p>높은 값은 중간이나 희귀 등급에서 나옵니다.</p><div class='tw'><table><thead><tr><th scope='col'>등급</th><th scope='col'>나올 확률</th><th scope='col'>정확도·회피</th><th scope='col'>자세보정</th><th scope='col'>자세유지</th><th scope='col'>치명타율·감소발동</th><th scope='col'>치명타대미지·감소대미지·흡혈</th><th scope='col'>공격속도</th></tr></thead><tbody><tr><td>일반</td><td>88.5%</td><td>최대치의 35%까지</td><td>-1</td><td>-1</td><td>1%</td><td>나오지 않음</td><td>나오지 않음</td></tr><tr><td>중간</td><td>10%</td><td>최대치의 65%까지</td><td>나오지 않음</td><td>-2 (7품 -1)</td><td>나오지 않음</td><td>1~4%</td><td>나오지 않음</td></tr><tr><td>희귀</td><td>1.5%</td><td>최대치까지</td><td>3·4품 -2~-3, 5·6품 -2, 7품 -1</td><td>나오지 않음</td><td>3품 2~3%, 4·5품 2%, 6·7품 1%</td><td>품수별 최대치까지</td><td>-1</td></tr></tbody></table></div><h3>3. 추가 옵션</h3><p>전체 확률은 옵션을 한 번 부여할 때 나올 확률입니다. 세 가지를 합하면 10%입니다.</p><div class='tw'><table><thead><tr><th scope='col'>추가 옵션</th><th scope='col'>전체 확률</th><th scope='col'>3품</th><th scope='col'>4품</th><th scope='col'>5품</th><th scope='col'>6품</th><th scope='col'>7품</th></tr></thead><tbody><tr><td>정확도 + 회피 (합계)</td><td>8.6%</td><td>1~40</td><td>1~35</td><td>1~30</td><td>1~20</td><td>1~13</td></tr><tr><td>몸통공격력</td><td>0.7%</td><td>1~100</td><td>1~80</td><td>1~60</td><td>1~40</td><td>1~20</td></tr><tr><td>몸통방어력</td><td>0.7%</td><td>1~100</td><td>1~80</td><td>1~60</td><td>1~40</td><td>1~20</td></tr></tbody></table></div><p>정확도와 회피는 합계를 반씩 나눠 붙습니다. 기본 옵션이 같은 종류면 서로 더해집니다. 몸통공격력과 몸통방어력의 절반을 넘는 값은 추가 옵션 중에서도 희귀 등급에서만 나옵니다.</p></article>
 <article id="topic-reroll" hidden><p>이미 붙은 옵션을 새 옵션으로 다시 뽑습니다.</p><section class=sub data-n="일반 장비"><p><b>대상</b> 옵션부여를 마친 3품~7품 장비.</p><p>일반 장비 옵션재부여는 운영 설정에 따라 사용 가능 여부가 달라집니다.</p><ol><li>공방의 <b>옵션 재부여</b> 탭에서 장비를 고릅니다.</li><li><b>일반 재부여</b> 또는 <b>고급 재부여</b>를 누릅니다.</li><li>확인창에서 현재 옵션과 재료를 보고 <b>확인</b>을 누릅니다.</li><li>고급이면 이어서 열리는 창에서 <b>기존 옵션 유지</b>와 <b>새 옵션 적용</b> 중 하나를 고릅니다.</li></ol><div class=shots><figure><a href="사진/재부여_1_선택.png"><img src="사진/재부여_1_선택.png" alt="일반과 고급의 차이가 버튼 위에 나옵니다."></a><figcaption>일반과 고급의 차이가 버튼 위에 나옵니다.</figcaption></figure><figure><a href="사진/재부여_2_확인.png"><img src="사진/재부여_2_확인.png" alt="현재 옵션과 필요한 재료를 확인합니다."></a><figcaption>현재 옵션과 필요한 재료를 확인합니다.</figcaption></figure><figure><a href="사진/재부여_3_기존새옵션.png"><img src="사진/재부여_3_기존새옵션.png" alt="고급은 두 옵션을 비교한 뒤 고릅니다."></a><figcaption>고급은 두 옵션을 비교한 뒤 고릅니다.</figcaption></figure></div><div class=tw><table><tr><th>방법</th><th>재료</th><th>적용</th></tr><tr><td>일반</td><td>품수별 전용권 1장 또는 품수&#183;부위별 재부여권과 표시된 화폐</td><td>새 옵션으로 바로 바뀝니다. 이전 옵션으로 되돌릴 수 없습니다.</td></tr><tr><td>고급</td><td>품수별 고급 전용권 1장 또는 품수&#183;부위별 고급 재부여권과 표시된 화폐</td><td>기존 옵션과 새 옵션 중에서 고릅니다.</td></tr></table></div><p>품수별 전용권은 부위와 관계없이 같은 품수에 쓰며 금화와 은화를 추가로 쓰지 않습니다. 장비를 재료로 쓰는 방식이 열려 있으면 같은 이름·같은 단수의 옵션부여 장비와 표시된 화폐를 내고 기존 옵션과 새 옵션 중 하나를 고릅니다.</p><ul><li><b>기존 옵션 유지를 골라도 재료는 소모됩니다.</b></li><li>선택창을 닫거나 다시 접속해도 선택은 남아 있습니다.</li><li>선택을 마칠 때까지 그 장비는 보호되어 다른 작업에 쓸 수 없습니다.</li></ul></section><section class=sub data-n="설린내의"><p>장성이남 (340, 104)의 <b>설린강화사</b>가 맡습니다. 옵션을 단계별로 골라 바꿀 수 있습니다.</p><p><b>운영 설정에 따라 사용 가능 여부가 달라집니다.</b></p><p><b>대상</b> 착용 중인 +1 이상 설린내의. +3이면 +1&#183;+2&#183;+3 옵션 중 하나를 고릅니다.</p><ol><li>설린내의를 착용하고 설린강화사에게 말을 걸어 <b>설린내의 옵션 재부여</b>를 누릅니다.</li><li>바꿀 단계의 옵션을 누릅니다.</li><li>재료를 고르고 <b>재부여 진행</b>을 누릅니다.</li><li>선택형이면 <b>기존 유지</b> 또는 <b>새 옵션 적용</b>을 고릅니다.</li></ol><div class=shots><figure><a href="사진/설린재부여_1_단계.png"><img src="사진/설린재부여_1_단계.png" alt="+3 설린내의에서는 세 단계 가운데 하나를 고릅니다."></a><figcaption>+3 설린내의에서는 세 단계 가운데 하나를 고릅니다.</figcaption></figure><figure><a href="사진/설린재부여_2_방법.png"><img src="사진/설린재부여_2_방법.png" alt="단계를 고르면 사용할 수 있는 재부여 방식이 나옵니다."></a><figcaption>단계를 고르면 사용할 수 있는 재부여 방식이 나옵니다.</figcaption></figure><figure><a href="사진/설린재부여_3_기존새옵션.png"><img src="사진/설린재부여_3_기존새옵션.png" alt="선택형은 기존과 새 옵션을 비교합니다."></a><figcaption>선택형은 기존과 새 옵션을 비교합니다.</figcaption></figure></div><div class=tw><table><tr><th>방법</th><th>재료</th><th>적용</th></tr><tr><td>강화권으로 바로 재부여</td><td>그 단계의 설린강화권 1장</td><td>새 옵션이 바로 적용됩니다.</td></tr><tr><td>강화권과 금화로 선택</td><td>그 단계의 설린강화권 1장과 금화</td><td>기존과 새 옵션 중에서 고릅니다.</td></tr><tr><td>전용 재부여권으로 선택</td><td>그 단계의 설린재부여권 1장</td><td>금화 없이 기존과 새 옵션 중에서 고릅니다.</td></tr></table></div><ul><li>고른 단계의 옵션만 바뀝니다. 다른 단계의 옵션과 강화단수는 그대로입니다.</li><li><b>기존 유지를 골라도 재료는 소모됩니다.</b></li><li>창을 닫았으면 같은 설린내의를 착용하고 재부여 메뉴를 다시 열어 이어서 고릅니다. 고르기 전에는 설린내의를 강화할 수 없습니다.</li></ul></section></article>
 <article id="topic-sullin" hidden><p>설린내의를 +1부터 +5까지 순서대로 올립니다. 성공할 때마다 그 단계의 옵션이 하나씩 더해지고 앞 단계 옵션은 남습니다.</p><p><b>대상</b> 착용 중인 남자&#183;여자 설린내의.</p><ol><li>장성이남 (340, 104)의 <b>설린강화사</b>에게 말을 겁니다.</li><li><b>설린내의 강화하기</b>를 누르고 방법을 고릅니다.</li><li>다음 단계의 재료와 금화를 확인하고 진행합니다.</li></ol><div class=shots><figure><a href="사진/설린강화_1_메뉴.png"><img src="사진/설린강화_1_메뉴.png" alt="설린강화사의 첫 메뉴입니다."></a><figcaption>설린강화사의 첫 메뉴입니다.</figcaption></figure><figure><a href="사진/설린강화_2_강화권제작.png"><img src="사진/설린강화_2_강화권제작.png" alt="강화권 제작 화면에서 필요한 재료를 볼 수 있습니다."></a><figcaption>강화권 제작 화면에서 필요한 재료를 볼 수 있습니다.</figcaption></figure><figure><a href="사진/설린강화_3_정보.png"><img src="사진/설린강화_3_정보.png" alt="장비 정보에서 합산된 옵션을 확인합니다."></a><figcaption>장비 정보에서 합산된 옵션을 확인합니다.</figcaption></figure></div><div class=tw><table><tr><th>방법</th><th>비용</th><th>실패하면</th></tr><tr><td>일반 강화</td><td>다음 단계의 재료와 금화</td><td>유지되거나 <b>파괴될 수 있습니다</b></td></tr><tr><td>파괴방지 강화</td><td>같은 재료와 두 배의 금화</td><td>장비가 유지됩니다. 성공 확률은 일반과 같습니다.</td></tr><tr><td>강화권으로 100% 강화</td><td>다음 단계의 설린강화권 1장</td><td>실패하지 않습니다</td></tr></table></div><h3>확률</h3><p>일반 강화와 파괴방지 강화의 성공률입니다.</p><div class=tw><table><tr><th>목표 단계</th><th>성공률</th></tr><tr><td>+1</td><td>30%</td></tr><tr><td>+2</td><td>30%</td></tr><tr><td>+3</td><td>20%</td></tr><tr><td>+4</td><td>15%</td></tr><tr><td>+5</td><td>15%</td></tr></table></div><p>일반 강화에 실패하면 10% 확률로 장비가 파괴됩니다.</p><ul><li>+2에서 +3으로 올릴 때는 설린3강화권을 씁니다.</li><li><b>설린내의 강화권 제작</b>은 같은 단계의 설린내의 1개와 표시된 재료로 강화권을 만듭니다. 넣은 설린내의는 사라집니다.</li></ul></article>
+<article id="topic-dungeon-daily" hidden>
+<p>메인퀘스트를 끝낸 던전에서 하루 한 번 임무를 받아 금화와 던전 포인트를 얻습니다. 일곱 던전을 모두 하면 하루에 <b>금화 500~950개</b>와 던전별 포인트 1점씩을 받습니다.</p>
+
+<h3>어디서 받나요</h3>
+<p>장성이남 중앙, <b>일일퀘스트</b> NPC 바로 오른쪽에 있는 <b>던전퀘스트</b> NPC입니다. 좌표는 534, 469입니다.</p>
+<div class="shots daily-shots">
+<figure><a href="사진/dungeon-daily-01-location.png"><img src="사진/dungeon-daily-01-location.png" alt="장성이남 중앙 던전퀘스트 NPC 위치" loading="lazy" decoding="async"></a><figcaption>표시한 NPC가 던전퀘스트입니다. 왼쪽이 일일퀘스트입니다.</figcaption></figure>
+<figure><a href="사진/dungeon-daily-02-list.png"><img src="사진/dungeon-daily-02-list.png" alt="일곱 던전을 고르는 창" loading="lazy" decoding="async"></a><figcaption>NPC를 누르면 던전을 고를 수 있습니다. 신라왕릉은 목록을 아래로 내리면 나옵니다.</figcaption></figure>
+</div>
+
+<h3>받을 수 있는 조건</h3>
+<ul>
+<li><b>협객지환</b>을 가지고 있어야 합니다.</li>
+<li>그 던전의 <b>메인퀘스트를 완료</b>해야 합니다.</li>
+<li>던전마다 <b>계정당 하루 한 번</b>입니다. 같은 계정의 다른 캐릭터로는 같은 던전을 또 받을 수 없습니다. 보상은 임무를 받은 캐릭터로 수령합니다.</li>
+</ul>
+
+<h3>진행 방법</h3>
+<ol>
+<li>던전퀘스트 NPC에게서 던전을 고르고 <b>오늘 일일퀘스트 받기</b>를 누릅니다.</li>
+<li>그 던전에서 정해진 몬스터를 잡습니다. 잡을 때마다 진행 숫자가 본인 채팅창에 나옵니다.</li>
+<li>목표를 채우면 NPC에게 돌아가 <b>완료 · 보상 받기</b>를 누릅니다.</li>
+</ol>
+<div class="shots daily-shots">
+<figure><a href="사진/dungeon-daily-03-progress.png"><img src="사진/dungeon-daily-03-progress.png" alt="화랑 1 / 200 진행 화면" loading="lazy" decoding="async"></a><figcaption>진행 중: 잡은 수와 목표가 나옵니다.</figcaption></figure>
+<figure><a href="사진/dungeon-daily-04-complete.png"><img src="사진/dungeon-daily-04-complete.png" alt="화랑 200 / 200 완료 화면" loading="lazy" decoding="async"></a><figcaption>목표 달성: 보상 받기가 나타납니다.</figcaption></figure>
+</div>
+<div class="shots daily-shots">
+<figure><a href="사진/dungeon-daily-05-reward.png"><img src="사진/dungeon-daily-05-reward.png" alt="보상을 받은 뒤 화면" loading="lazy" decoding="async"></a><figcaption>보상을 받으면 오늘 완료로 바뀝니다.</figcaption></figure>
+<p class="note">진행·완료 사진은 운영자 시험 화면입니다. 실제 화면과 보상 문구가 조금 다를 수 있습니다.</p>
+</div>
+
+<h3>던전별 목표와 보상</h3>
+<p>극락사는 세 몬스터를 모두 잡습니다. 다른 던전은 받을 때마다 아래 목표 중 <b>하나</b>가 무작위로 정해집니다.</p>
+<div class="tw"><table>
+<thead><tr><th>던전</th><th>목표</th><th>금화</th></tr></thead>
+<tbody>
+<tr><td>여우굴</td><td>불여우 250 · 백여우 200 · 사랑녀허상 3 · 사랑녀진상 3 · 구미호 1</td><td>30~50개</td></tr>
+<tr><td>왕릉</td><td>계림닌자 150 · 동영닌자 70 · 분신자객 30 · 인왕 5</td><td>30~50개</td></tr>
+<tr><td>극락사</td><td>동안귀 1, 마도사 1, 타락한스님 1 <b>(모두)</b></td><td>50~100개</td></tr>
+<tr><td>태극검문</td><td>사룡조 150 · 청룡자객 90 · 청룡대주 3 · 태극공자 2</td><td>70~150개</td></tr>
+<tr><td>황금사막</td><td>모래귀신 250 · 사막전갈 250 · 전갈여왕 30 · 금모사왕 30 · 서역마인허상 5</td><td>70~150개</td></tr>
+<tr><td>황룡계곡</td><td>회전석 100 · 황토거인 300 · 화산견 100 · 강철거인 150 · 이무기 6 · 사염귀허상 6</td><td>100~200개</td></tr>
+<tr><td>신라왕릉</td><td>화랑 200 · 청영닌자 200 · 지하인왕 3 · 금투인왕 1</td><td>150~250개</td></tr>
+</tbody></table></div>
+<p>금화와 함께 그 던전의 포인트를 1점씩 받습니다. 예를 들어 여우굴을 끝내면 여우굴 포인트 1점입니다.</p>
+
+<h3>꼭 알아 두세요</h3>
+<ul>
+<li>매일 <b>밤 12시(한국 시간)</b>에 새로 시작합니다. 받은 임무와 진행 숫자도 사라지니 <b>보상까지 밤 12시 전에</b> 받으세요.</li>
+<li>임무를 받기 전에 잡은 몬스터는 세지 않습니다.</li>
+<li>금화를 받을 수 있게 가방을 비워 두세요. 가방이 가득 차서 못 받았다면 비운 뒤 다시 누르면 됩니다.</li>
+<li>보상을 받으면 완료 소식이 전체 채팅에 나옵니다.</li>
+<li><b>몬스터별 누적 처치</b>에서는 메인퀘스트를 끝낸 뒤 그 던전에서 잡은 수를 볼 수 있습니다.</li>
+</ul>
+</article>
   <article id="topic-sitemap" class="sitemap-grid" hidden></article>
   <article id="topic-encyclopedia" hidden><div id="equipment-host"></div></article>
 <template id="equipment-template"><style>
@@ -681,7 +742,7 @@ function openGuide(page, sub, updateAddress = false) {
     }
     sitemap.hidden = Boolean(selected);
     heading.textContent = selected ? selected.firstChild.textContent.trim() : "전체 메뉴";
-    guideNote.hidden = page === "sitemap" || page === "encyclopedia";
+    guideNote.hidden = page === "sitemap" || page === "encyclopedia" || page === "dungeon-daily";
     subNav.hidden = page !== "reroll";
     subPages[0].hidden = showSullin;
     subPages[1].hidden = !showSullin;
