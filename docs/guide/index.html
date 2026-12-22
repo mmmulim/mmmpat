@@ -60,6 +60,14 @@ th{background:#2a2418;color:#f2d28a}
 #topic-dungeon-daily .daily-shots{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 #topic-dungeon-daily figure img{height:auto;max-height:360px;object-fit:contain}
 @media(max-width:520px){#topic-dungeon-daily .daily-shots{grid-template-columns:minmax(0,1fr)}}
+#topic-silla-crafting h3{margin:27px 0 10px;color:#f2d28a;font-size:20px}
+.craft-gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.gear-card{padding:15px;border:1px solid #655132;border-radius:8px;background:#1e1a15}
+.gear-card h4{display:flex;align-items:center;gap:10px;color:#f2d28a;font-size:17px;margin:0 0 8px}
+.gear-card h4 img{width:40px;height:40px;object-fit:contain;image-rendering:pixelated}
+.gear-card dl{margin:0}.gear-card dl div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #3c3328}
+.gear-card dt{font-size:14px}.gear-card dd{margin:0;color:#f2d28a;font-weight:700;white-space:nowrap}
+@media(max-width:520px){.craft-gear-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -70,7 +78,7 @@ th{background:#2a2418;color:#f2d28a}
     <nav aria-label="가이드 목차">
       <section class="nav-group"><p class="group">공방</p><div class="nav-pages"><button class="page" data-page="enhancement" data-keywords="단수강화 보조 아이템 초재부" data-legacy="0">강화<span aria-hidden="true">›</span></button><button class="page" data-page="sockets" data-keywords="개방 장착 초기화 복구" data-legacy="1">소켓<span aria-hidden="true">›</span></button><button class="page" data-page="grant" data-keywords="일반 확정 첫 옵션" data-legacy="2">옵션부여<span aria-hidden="true">›</span></button><button class="page" data-page="armor" data-keywords="갑박 투구 신발 옵션표 방어구 방어력 확률 정확도 회피 흡혈 치명타">갑박·투구·신발 옵션<span aria-hidden="true">›</span></button><button class="page" data-page="reroll" data-keywords="설린내의 일반 장비 재부여권 기존 유지" data-legacy="3">옵션재부여<span aria-hidden="true">›</span></button><button class="page" data-page="sullin" data-keywords="설린강화사 강화권 제작 장성이남" data-legacy="4">설린내의 업그레이드<span aria-hidden="true">›</span></button></div></section>
       <section class="nav-group"><p class="group">아이템</p><div class="nav-pages"><button class="page" type="button" data-page="encyclopedia" data-keywords="아이템 도감 장비 드랍 세트 眞 승급 강화">장비 도감<span aria-hidden="true">›</span></button></div></section>
-      <section class="nav-group"><p class="group">던전</p><div class="nav-pages"><button class="page" type="button" data-page="dungeon-daily" data-keywords="일일퀘스트 던전퀘스트 입문 포인트상점 여우굴 왕릉 극락사 태극검문 황금사막 황룡계곡 신라왕릉 금화 포인트 협객지환 장성이남 장비제작 노협객 우중객">던전 일일퀘스트<span aria-hidden="true">›</span></button></div></section>
+      <section class="nav-group"><p class="group">던전</p><div class="nav-pages"><button class="page" type="button" data-page="dungeon-daily" data-keywords="일일퀘스트 던전퀘스트 입문 포인트상점 여우굴 왕릉 극락사 태극검문 황금사막 황룡계곡 신라왕릉 금화 포인트 협객지환 장성이남">던전 일일퀘스트<span aria-hidden="true">›</span></button><button class="page" type="button" data-page="silla-crafting" data-keywords="신라왕릉 제작 우중객 호국 세트옵션 백금사 금강석 융합석 금투인왕 노협객">우중객·호국세트 제작<span aria-hidden="true">›</span></button></div></section>
       <p class="empty" hidden>검색 결과가 없습니다.</p>
     </nav>
   </aside>
@@ -138,6 +146,9 @@ th{background:#2a2418;color:#f2d28a}
 <tr><td>영웅업글권</td><td>4점</td></tr>
 <tr><td>영웅갑옷</td><td>5점</td></tr>
 </tbody></table></div>
+<p>신라왕릉 포인트의 사용처는 <a href="#silla-crafting">우중객·호국세트 제작</a>을 참고하세요.</p>
+</article>
+<article id="topic-silla-crafting" hidden>
 <h3>신라왕릉 장비 제작</h3>
 <p>신라왕릉 메인퀘스트를 완료한 뒤 장성이남 신라왕릉 퀘스트 NPC 아래(565, 595)의 <b>노협객</b>을 방문하세요. 적립한 신라왕릉 포인트와 재료를 사용해 원하는 장비를 100% 확률로 제작할 수 있습니다.</p>
 <div class="tw"><table><thead><tr><th>제작 장비</th><th>백금사</th><th>금강석</th><th>융합석</th><th>포인트</th><th>금화</th><th>추가 조건</th></tr></thead><tbody>
@@ -146,6 +157,7 @@ th{background:#2a2418;color:#f2d28a}
 <tr><td>우중객도포</td><td>3</td><td>15</td><td>2</td><td>2점</td><td>1,500개</td><td>금투인왕 처치 5회</td></tr>
 </tbody></table></div>
 <p>금투인왕은 신라왕릉 메인퀘스트를 완료한 뒤의 누적 처치만 인정됩니다. 도포를 제작할 때 제작용 처치 횟수에서 5회를 사용하며 업적 누적 처치는 유지됩니다. 성별 장비는 캐릭터 성별에 맞춰 제작됩니다.</p>
+<h3>우중객 방어구 기본 능력치</h3><p>남녀 장비 공통, 0단 기준입니다.</p><div class="craft-gear-grid"><section class="gear-card"><h4><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAdCAYAAACwuqxLAAADhElEQVR4nJVWPZOjMAxVblKYznTQQUk60pEulCm3vP1dW+5f2L+RLnRHCR10doe73DwJO+TycYlnMuwarCc9SU9e0YOllD4XRU4fH7/p5+eHhqGjNE1JKUVKxbTblbzfdYaUupyzdlwt7ayX/2idnOUZA4LquibnHLVtMx+2/KyqmoGmCY6wO+ScDY7J/wJ0BQAP8TLP8QSQZqNKaQa1Ft4q2m4LGoaBokhRHOdkjKVx9ADqKopfS4C2bVbTZMkYMeQcUVEUs/eGiBylaczAMIgnImTgO8ZvIsDq+3bV9y1lWXH2BhFR13UcXVmW1HUDtW3Ljlg78jnn3IrcbS6vIlgua8XI6XSiqqrYU4DFcRyMe96frScAdmXMRMdjw0bzPGfvT6eWAWAcoMH7dwHmgzRNjhO63++ZY6Hq9fVfgHE0iwrzyaaXvMd6+vJwOHBNl6VUEry3zpHmCpPI8Ov7/qGdmyryqyiK8zAgkY6yLOFn03TShDGom0LjPVsPAZBgVBK8R5LBf9MgwX9I64jITVyVkJO+79/PgVIRJYmmz89PpgEgVVWy8TjWRCrib7CSJDu/BYAmQzLzfDN37cgRoFSdE9qwIBWgabvdvBeBN3I47APPHgBJnya8l2pCw2VZhvfnlwFgFJ5Dh2AAf2NJw/lyFc1CdHAGgvgSgNaQW+Kwo+gi0dJ0E5XljqwFRQqbAQwy8nIEoAOdC733xrEnUeA5N9n8fde1lCTJXZrulKmaS7IJNBhjWH++vr6XgyVQg5IuCqHuKYAvNxzEOIS4xXHKlLDfMyUygBSNo0TG75dz8xlFqG3vJarGmIF/zPpsA0BRFAXjHhjF8C9NASBJkjOqxIsZvATAMECWPePeS0SkSOuUt2T6YV7c0hQAYFxGoHgPCRA1HQLgFQtK0WaTUz7fNCCEHmAZRQDQWgRNvFS02+1m7Xe8Dwf8pcDXPCoHyiqRS+/cjaAsS6bHewYNwuG2leGCqNADniIAQVW5iviKQzSZ6TGAhC/lSQ7asuWyxHBHZD6xqByJNqU0lX0IH59Tl6G0pClQBANiJKG6qul4PC5aiWbP89mRy/e4E/nzUqrX5brGYAF/wzByQut6R93YhWuKlwpEAzngmx4SaoUOD4DrpIAEBeEo1uA6imK+exKlLBEwjmujGDAh2ZDvJEkpjpQkN5UZAcP45vsbnS6R+N74C0ROKTTpjTdmAAAAAElFTkSuQmCC" alt="">우중객도포</h4><dl><div><dt>몸통 공격</dt><dd>50</dd></div><div><dt>몸통 방어</dt><dd>500</dd></div><div><dt>머리·팔·다리 방어</dt><dd>400</dd></div><div><dt>정확도</dt><dd>25</dd></div><div><dt>회피</dt><dd>35</dd></div><div><dt>공격속도</dt><dd>2</dd></div><div><dt>자세보정</dt><dd>5</dd></div><div><dt>자세유지</dt><dd>300</dd></div><div><dt>대미지 감소 발동률</dt><dd>4%p</dd></div></dl></section><section class="gear-card"><h4><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAALCAYAAAB/Ca1DAAABi0lEQVR4nH1SLVcDMRCc8ioSt3GN68ngzuKwlfBTkPwELBKNRCLBtY5znIxMXeKy7ni7uR4PyiPvcl/ZnZ2dnRX+WWG7nSoAawEiB2bGMIyr/3JWv38Q0SRPYwxMe4FzFjlXBZRVStEnM5/lXyxswnYiMj/ArDPouk63FZrz2WazkcJaPIQwnQFKazEeJVwTlIkBalUWiDGh1qrMWDazENfYlBL6/hv04uZmN6VSGiuJ0rYYl51XgJIScs5Lm00H1kvjAS3Y972CrnnWph1qFLgwQuhAjpBSQSkZ1hLIWDAqYiwwNOMb04rN+q7J+6VN0cU5p99vhw9473B1FeA3hM/xiGGMSDGdBrLoZhqV7ynvrq+n/TCoLt4RYGQAFSkxSmmhctYKWjBX5Nz+89xd6Dq8Hw6rtQLe7gAL7PcDxngEiVU0WXQVHxoQ2caEgTwPa7YZvPcKdubD+/u7KY4Rw/ih2jUfttuprRMjkYMMqbVeX98XnD9d//T4MMV0hAxMHKAgv8R6fnn5M/cLjxXKEKg4GIwAAAAASUVORK5CYII=" alt="">우중객삿갓</h4><dl><div><dt>몸통 방어</dt><dd>50</dd></div><div><dt>머리 방어</dt><dd>400</dd></div><div><dt>정확도</dt><dd>20</dd></div><div><dt>회피</dt><dd>35</dd></div><div><dt>공격속도</dt><dd>1</dd></div><div><dt>대미지 감소 발동률</dt><dd>1%p</dd></div></dl></section><section class="gear-card"><h4><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAARCAYAAADdRIy+AAACF0lEQVR4nJ2SLZLbQBCFn7cCWmzEJCbBMRsxX8EwYZvj+Ayme4RAw4Uyk5gHymzEppmGTarbP5WUd52frlLJGsmvv9f9gE/KGJObpslElPEP9fLRYVVV2RhCURQgIjSNy9vt1/zfggAhpYRlWfS+3W5gbQsicxcV+r8WJALqutXfbdsq6TAMV/omywUUOhZrfxd+EDSmygkFUopKt9lsVOx4HNW+nEkVBSGx0H/DbrfLTwnLAogxKaW1HcbRK/XtqusaMQa0toUhg2mapFl+EBQ6sbgsQFnWeH39jv1+j5RY5geBkybeTyoq9If3d7y9/RD7j4TSHWAwB7RtDe8HMEf9WETlLEYRB6y1KjyOR0giiErVWN3EZNBEBYCodPLnw+FduEEGaNVmQlFcxKbg4UexamBMqRDMvLoTdt1aBy2RkYj0/UmXQJRQl+V1SRHOOYQQ4Meg5MYQ5nlSsTuhcy5b68A8wxChHwbwzEpWljLTy2a7ziKESa1exgAdxU1M6svFKmHyHtZpeMGcIBJ1abAs8SrWIYagG6+qCpwSeJ7vQrdaae4S60fdeq2biTFqmCUOwAJn1+iH05VaGrKQPYhJrSTtQmRtpXERG21b6mLUFjOGU8A8e32eP6DCL/Ui/m0jVmVT2hnHo0ff9ypuqko3K3d5/6f6tNsl5BIfq01OpxPO5/NTuqeCzm2yxEPEJErMz63e6ics0xoIH67+NQAAAABJRU5ErkJggg==" alt="">우중객갑박</h4><dl><div><dt>팔 방어</dt><dd>400</dd></div><div><dt>정확도</dt><dd>35</dd></div><div><dt>회피</dt><dd>15</dd></div><div><dt>자세보정</dt><dd>9</dd></div><div><dt>치명타 발동률</dt><dd>1%p</dd></div></dl></section><section class="gear-card"><h4><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAARCAYAAADUryzEAAABzElEQVR4nI1ToXKkQBTsTUW8c4MbHMiRxLEuSORK5P7L/cJJZORKJBJcRo4cHDjG8dxczWx2k0t2c+kqilcMr+nu99jhBpq68PMKMAClFJxjnE6nHX6KolBeCPIAeQJ5KaW/9+7jrYd13aDvu1gTJdD6NVS+aRoQAW3bXtU83CLQWqOqKihVYFksmF1sHIYRozY4Hg/+WwVSCnRdB2vn2CilxDQtmCYLTEAu/mMhIChY1xXWWiiVR4JQExF6bfEtgXMuXsZYGGOipeA/KNHaAOxwNwOlCl8UBZgZ83y2IEQaR9n3fSQLKm4SZJnyz88lrDXYtg1hEwQR9k8CeZqgrmvUdRnJvljIsszv9yH1CcPwCuYwQkL1lGIYLBynyDKBvg8KEM8jwaEu/bolYN6i7OA7NOYJkMoEL52OM68k+WVxQFD/LgCPKkuw8jkXkgSiAnAmkrSnMTYLIcJWwhgNYsZ7hMDD7z/djt2KXP5CCoeczseX5oA8V3EjQyxCCBxKdSXYfQzxeCh9MNe+yb4EmyYUt7IL682Mxbnr+T978PGrF+yrEnoco/f4Zy42EHydwj2k5MA5ISGHRCXYUkCb6ecEm1vf7nMc3WeVfwEqoOHU/uAKHAAAAABJRU5ErkJggg==" alt="">우중객가죽신</h4><dl><div><dt>다리 방어</dt><dd>400</dd></div><div><dt>정확도</dt><dd>15</dd></div><div><dt>회피</dt><dd>25</dd></div><div><dt>자세보정</dt><dd>2</dd></div><div><dt>자세유지</dt><dd>300</dd></div><div><dt>치명타 발동률</dt><dd>1%p</dd></div></dl></section></div>
 <h3>우중객 4세트 효과</h3>
 <p>우중객도포·우중객삿갓·우중객갑박·우중객가죽신 4부위를 모두 착용하면 아래 효과가 적용됩니다.</p>
 <div class="tw"><table><thead><tr><th>능력치</th><th>세트 효과</th></tr></thead><tbody>
@@ -755,7 +767,7 @@ function openGuide(page, sub, updateAddress = false) {
     }
     sitemap.hidden = Boolean(selected);
     heading.textContent = selected ? selected.firstChild.textContent.trim() : "전체 메뉴";
-    guideNote.hidden = page === "sitemap" || page === "encyclopedia" || page === "dungeon-daily";
+    guideNote.hidden = page === "sitemap" || page === "encyclopedia" || page === "dungeon-daily" || page === "silla-crafting";
     subNav.hidden = page !== "reroll";
     subPages[0].hidden = showSullin;
     subPages[1].hidden = !showSullin;
